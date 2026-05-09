@@ -66,19 +66,30 @@ For an extra safety net, opt into the pre-commit hook:
 git config core.hooksPath .githooks
 ```
 
-## Deploy (optional)
+## Deploy
 
 Host your panel as a read-only web page at your own subdomain — works on phone, iPad, Chromebook, anything with a browser.
 
-One-time setup (Cloudflare DNS + nginx vhost on a VPS): see [`deploy/chalk.caputventi.com.nginx.conf`](deploy/chalk.caputventi.com.nginx.conf).
+**One-time setup**: Cloudflare DNS + nginx vhost on a VPS — see [`deploy/chalk.caputventi.com.nginx.conf`](deploy/chalk.caputventi.com.nginx.conf).
 
-After that, push a new build any time:
+**Two ways to deploy** once that's wired:
 
-```bash
-./deploy.sh
-```
+- **From any push to `main`** (preferred): a GitHub Action ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) builds the panel and rsyncs it to the VPS. Requires a single repo secret `CHALK_DEPLOY_KEY` (an SSH private key whose public half is in the deploy user's `authorized_keys`). Push from your laptop, push from your iPad — the site updates either way.
+- **From your laptop, manual**: `./deploy.sh`. Useful for one-off testing without committing. Override defaults via env vars: `CHALK_VPS_USER`, `CHALK_VPS_HOST`, `CHALK_VPS_PATH`, `CHALK_URL`.
 
-Override the defaults via env vars: `CHALK_VPS_USER`, `CHALK_VPS_HOST`, `CHALK_VPS_PATH`, `CHALK_URL`.
+## Editing from a phone, iPad, or Chromebook
+
+Once the GitHub Action is wired, all you need on a tablet is a way to push to GitHub. Three reasonable options:
+
+- **Working Copy** (iOS): a proper native git client — clone the repo, edit any file, commit, push. The Action handles the deploy.
+- **GitHub Codespaces**: a full VS Code in your browser. Free 60h/month per account. Edit, run `python3 generator/build.py` to preview locally, push.
+- **github.com mobile editor**: tap a file → pencil icon → edit → commit. Fastest for one-line tweaks.
+
+For chatting with Chalk on the go, install the Chalk persona skill in `claude.ai`:
+
+1. On any device, go to `claude.ai` → Settings → Skills.
+2. Upload `skills/persona/SKILL.md` from this repo.
+3. The Chalk persona is now available in every conversation, including on the iOS Claude app.
 
 ## Adding a course
 

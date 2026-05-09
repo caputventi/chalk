@@ -1,0 +1,62 @@
+name: Build and deploy chalk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'courses/**'
+      - 'generator/**'
+      - 'requirements.txt'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-chalk
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+
+      - name: Build panel
+        run: python3 generator/build.py
+
+      - name: Verify build produced panel.html
+        run: test -f output/panel.html && echo "Built $(wc -c < output/panel.html) bytes"
+
+      - name: Set up SSH deploy key
+        env:
+          DEPLOY_KEY: ${{ secrets.CHALK_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          echo "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H 31.14.17.139 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rsync output/ to VPS
+        run: |
+          rsync -avz --delete \
+            --exclude='.DS_Store' \
+            -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new" \
+            output/ backend@31.14.17.139:/var/www/chalk/
+
+      - name: Smoke test
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://chalk.caputventi.com/)
+          echo "https://chalk.caputventi.com/ -> $code"
+          test "$code" = "200"
