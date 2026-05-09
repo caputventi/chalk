@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrerande faktor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+
+  .proof-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #EF4444; background: rgba(239,68,68,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.82rem; color: #6B7280; margin-top: 10px; line-height: 1.5; }
+
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .callout svg { flex-shrink: 0; margin-top: 2px; }
+
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .theorem-block { background: rgba(79,70,229,0.04); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 0.95rem; color: #374151; }
+  .theorem-block .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; margin-bottom: 8px; }
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .proof-body .dm { margin: 20px 0; overflow-x: auto; }
+  .qed { text-align: right; font-size: 1.1rem; color: #9CA3AF; margin-top: 4px; }
+
+  .example-box { background: rgba(13,148,136,0.06); border-radius: 10px; padding: 20px; margin-top: 24px; border-left: 3px solid #0D9488; }
+  .example-box .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0D9488; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ════ HEADER ════ -->
+  <div class="proof-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polygon points="6,1 7.5,4.5 11,5 8.5,7.5 9,11 6,9.5 3,11 3.5,7.5 1,5 4.5,4.5"/>
+      </svg>
+      Kan komma som tentafråga (3-4p)
+    </div>
+    <h1>Integrerande faktor (linjär ODE)</h1>
+    <div class="meta">
+      <span>Avsnitt 7.3</span>
+      <span>MVE740 Matematik del D</span>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 1 — Vi söker en multiplikator ════ -->
+  <h2>Intuition 1 — Vi söker en multiplikator som gör VL till en derivata</h2>
+  <div class="card intuition">
+    Vänsterledet $y' + Py$ är nästan $(\text{något} \cdot y)'$ men inte riktigt. Genom produktregeln: $(\mu y)' = \mu y' + \mu' y$. Om vi multiplicerar ekvationen med $\mu$: $\mu y' + \mu P y$. Detta matchar $(\mu y)'$ exakt om $\mu' = \mu P$. Det är en separerbar ekvation för $\mu$ med lösning $\mu = e^{\int P\,dx}$.
+  </div>
+
+  <!-- ════ VISUAL 1: Matching terms ════ -->
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — matchning av termer</div>
+      <svg viewBox="0 0 560 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top row: product rule -->
+        <g font-family="JetBrains Mono,monospace" font-size="13" fill="#4F46E5">
+          <text x="60" y="30" font-weight="600">Produktregeln:</text>
+        </g>
+        <rect x="60" y="42" width="480" height="40" fill="rgba(79,70,229,0.08)" stroke="#4F46E5" stroke-width="1.5" rx="4"/>
+        <g font-family="JetBrains Mono,monospace" font-size="13" fill="#4F46E5" text-anchor="middle">
+          <text x="180" y="68">μy'</text>
+          <text x="240" y="68">+</text>
+          <text x="300" y="68">μ'y</text>
+          <text x="360" y="68">=</text>
+          <text x="450" y="68">(μy)'</text>
+        </g>
+
+        <!-- Arrow down -->
+        <line x1="280" y1="92" x2="280" y2="112" stroke="#9CA3AF" stroke-width="1.5"/>
+        <text x="280" y="130" font-size="11" font-family="Inter,sans-serif" fill="#9CA3AF" text-anchor="middle" font-style="italic">Multiplicera ekvationen med μ</text>
+
+        <!-- Bottom row: multiplied equation -->
+        <g font-family="JetBrains Mono,monospace" font-size="13" fill="#D97706">
+          <text x="60" y="162" font-weight="600">Multiplicerat VL:</text>
+        </g>
+        <rect x="60" y="172" width="350" height="40" fill="rgba(217,119,6,0.08)" stroke="#D97706" stroke-width="1.5" rx="4"/>
+        <g font-family="JetBrains Mono,monospace" font-size="13" fill="#D97706" text-anchor="middle">
+          <text x="150" y="198">μy'</text>
+          <text x="230" y="198">+</text>
+          <text x="310" y="198">μPy</text>
+        </g>
+
+        <!-- Requirement box -->
+        <rect x="425" y="164" width="120" height="56" fill="rgba(13,148,136,0.1)" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="3 2" rx="4"/>
+        <text x="485" y="185" font-size="10" font-family="Inter,sans-serif" fill="#0D9488" text-anchor="middle" font-weight="600">Kräv:</text>
+        <text x="485" y="206" font-size="11" font-family="JetBrains Mono,monospace" fill="#0D9488" text-anchor="middle">μ' = μP</text>
+      </svg>
+      <div class="visual-caption">
+        För att $\mu y' + \mu P y$ ska motsvara $(\mu y)' = \mu y' + \mu' y$ behöver vi $\mu' = \mu P$. Då blir VL en perfekt derivata.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 2 — Rekonstruera produktregeln ════ -->
+  <h2>Intuition 2 — Rekonstruera produktregeln</h2>
+  <div class="card intuition">
+    Tänk "baklänges". Om jag såg $\mu y' + \mu' y$ framför mig skulle jag omedelbar känna igen det som $(\mu y)'$. Så målet med integrerande faktor är att tvinga vänsterledet till den formen genom multiplikation.
+  </div>
+
+  <!-- ════ VISUAL 2: Folding/assembly ════ -->
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — sammansättning av derivata</div>
+      <svg viewBox="0 0 560 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Two separate pieces at top -->
+        <g>
+          <!-- Left piece: μy' -->
+          <rect x="80" y="20" width="120" height="50" fill="rgba(79,70,229,0.15)" stroke="#4F46E5" stroke-width="1.5" rx="4"/>
+          <text x="140" y="52" font-family="JetBrains Mono,monospace" font-size="14" fill="#4F46E5" text-anchor="middle" font-weight="600">μy'</text>
+
+          <!-- Right piece: μ'y -->
+          <rect x="340" y="20" width="120" height="50" fill="rgba(217,119,6,0.15)" stroke="#D97706" stroke-width="1.5" rx="4"/>
+          <text x="400" y="52" font-family="JetBrains Mono,monospace" font-size="14" fill="#D97706" text-anchor="middle" font-weight="600">μ'y</text>
+
+          <!-- Plus sign -->
+          <text x="270" y="55" font-family="Inter,sans-serif" font-size="18" fill="#9CA3AF" text-anchor="middle" font-weight="500">+</text>
+        </g>
+
+        <!-- Arrows pointing down -->
+        <path d="M 140,80 Q 140,120 220,145" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+        <path d="M 400,80 Q 400,120 320,145" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#arrowAmber)"/>
+
+        <!-- Central "fusion" point -->
+        <circle cx="270" cy="165" r="28" fill="rgba(13,148,136,0.15)" stroke="#0D9488" stroke-width="2"/>
+        <text x="270" y="162" font-family="Inter,sans-serif" font-size="11" fill="#0D9488" text-anchor="middle" font-weight="600">samman-</text>
+        <text x="270" y="176" font-family="Inter,sans-serif" font-size="11" fill="#0D9488" text-anchor="middle" font-weight="600">sättning</text>
+
+        <!-- Arrow pointing down to result -->
+        <line x1="270" y1="195" x2="270" y2="218" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+        <!-- Result at bottom -->
+        <rect x="190" y="224" width="160" height="46" fill="rgba(13,148,136,0.1)" stroke="#0D9488" stroke-width="2" rx="4"/>
+        <text x="270" y="254" font-family="JetBrains Mono,monospace" font-size="15" fill="#0D9488" text-anchor="middle" font-weight="600">(μy)'</text>
+
+        <!-- SVG markers -->
+        <defs>
+          <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="strokeWidth">
+            <path d="M 0,0 L 10,5 L 0,10" fill="none" stroke="#4F46E5" stroke-width="1.5"/>
+          </marker>
+          <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="strokeWidth">
+            <path d="M 0,0 L 10,5 L 0,10" fill="none" stroke="#D97706" stroke-width="1.5"/>
+          </marker>
+          <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="strokeWidth">
+            <path d="M 0,0 L 10,5 L 0,10" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+          </marker>
+        </defs>
+      </svg>
+      <div class="visual-caption">
+        De två komponenterna $\mu y'$ och $\mu' y$ kan endast sammansättas till en enda derivata $(\mu y)'$ — detta är kärnan i produktregeln. Integrerande faktorn tvingar vänsterledet i denna form.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 3 — Separerbar hjälpekvation ════ -->
+  <h2>Intuition 3 — Separerbar hjälpekvation för μ</h2>
+  <div class="card intuition">
+    Kravet $\mu' = P\mu$ är i sig en separerbar ODE: $d\mu/\mu = P\,dx \Rightarrow \ln|\mu| = \int P\,dx \Rightarrow \mu = e^{\int P\,dx}$. Den integrerande faktorn kommer från att lösa en enklare ODE.
+  </div>
+
+  <!-- ════ STEG FÖR STEG MED VISUALISERINGAR ════ -->
+  <h2>Steg för steg</h2>
+
+  <!-- Steg 1 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Vi vill hitta $\mu(x)$ så att multiplicering gör VL till $(\mu y)'$</div>
+        <div class="step-hint">"Målet: transformera ekvationen"</div>
+        <div class="math-line">Vi startar med ekvationen</div>
+        <div class="math-line">$$y'(x) + P(x)\,y(x) = Q(x).$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 2 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Multiplicera båda sidor med $\mu(x)$</div>
+        <div class="step-hint">"Vi vet inte ännu vad $\mu$ är, men detta är nästa steg"</div>
+        <div class="math-line">$$\mu(x) \cdot y'(x) + \mu(x) \cdot P(x) \cdot y(x) = \mu(x) \cdot Q(x).$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 3 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Jämför med produktregeln $(\mu y)' = \mu y' + \mu' y$</div>
+        <div class="step-hint">"För att VL ska matcha en derivata"</div>
+        <div class="math-line">För att $\mu y' + \mu P y$ ska vara lika med $(\mu y)'$, måste vi ha</div>
+        <div class="math-line">$$\mu' = \mu P.$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 4 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Lös denna separerbara ekvation för $\mu$</div>
+        <div class="step-hint">"Dela och integrera"</div>
+        <div class="math-line">$$\frac{d\mu}{\mu} = P(x)\,dx \quad \Rightarrow \quad \ln|\mu| = \int P(x)\,dx + C.$$</div>
+        <div class="math-line">Vi väljer konstanten $C = 0$ för att få den enklaste lösningen:</div>
+        <div class="math-line">$$\mu(x) = e^{\int P(x)\,dx}.$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 5 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title">Ekvationen blir nu $(\mu y)' = \mu Q$. Integrera båda sidor</div>
+        <div class="step-hint">"Nu är VL en perfekt derivata"</div>
+        <div class="math-line">$$\int (\mu y)'\,dx = \int \mu Q\,dx$$</div>
+        <div class="math-line">$$\mu(x) \cdot y(x) = \int \mu(x) \cdot Q(x)\,dx + C.$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 6 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">6</div>
+      <div>
+        <div class="step-title">Dividera med $\mu(x)$ för att lösa ut $y$</div>
+        <div class="step-hint">"Slutresultatet"</div>
+        <div class="math-line">$$y(x) = \frac{1}{\mu(x)}\left(\int \mu(x)\,Q(x)\,dx + C\right).$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 0;">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="8" cy="8" r="7"/>
+      <line x1="8" y1="7" x2="8" y2="11"/>
+      <circle cx="8" cy="5" r="0.5" fill="currentColor"/>
+    </svg>
+    Varför just detta $\mu$? Eftersom $\mu(x) = e^{\int P(x)\,dx}$ löser den hjälpekvationen $\mu' = P\mu$ gör det att $\mu y' + \mu P y$ blir exakt lika med $(\mu y)'$ enligt produktregeln. Detta är hela tricket!
+  </div>
+
+  <!-- ════ FORMELLT BEVIS ════ -->
+  <hr class="section-divider">
+  <h2>Formellt bevis</h2>
+
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Sats (Integrerande faktor) — Avsnitt 7.3</div>
+      Låt $y'(x) + P(x)\,y(x) = Q(x)$ vara en linjär första ordningens ODE. Sätt
+      $$\mu(x) = e^{\int P(x)\,dx}.$$
+      Då gäller
+      $$\mu(x)\bigl(y'(x) + P(x)\,y(x)\bigr) = \frac{d}{dx}\bigl[\mu(x)\,y(x)\bigr],$$
+      och den allmänna lösningen ges av
+      $$y(x) = \frac{1}{\mu(x)}\left(\int \mu(x)\,Q(x)\,dx + C\right).$$
+    </div>
+
+    <div class="proof-body">
+      <p><em>Bevis.</em> Vi kontrollerar först att $\mu(x)$ är vald så att VL blir en derivata.</p>
+
+      <p>Per definition är $\mu(x) = e^{\int P(x)\,dx}$, så</p>
+      <div class="dm">$$\mu'(x) = e^{\int P(x)\,dx} \cdot P(x) = \mu(x) \cdot P(x).$$</div>
+
+      <p>Applicera produktregeln på $\mu(x)\,y(x)$:</p>
+      <div class="dm">$$\frac{d}{dx}\bigl[\mu(x)\,y(x)\bigr] = \mu'(x)\,y(x) + \mu(x)\,y'(x) = \mu(x)\,P(x)\,y(x) + \mu(x)\,y'(x) = \mu(x)\bigl(y'(x) + P(x)\,y(x)\bigr).$$</div>
+
+      <p>Således är ekvationen $y' + P y = Q$ ekvivalent med</p>
+      <div class="dm">$$\frac{d}{dx}\bigl[\mu(x)\,y(x)\bigr] = \mu(x)\,Q(x).$$</div>
+
+      <p>Integrera båda sidor:</p>
+      <div class="dm">$$\mu(x)\,y(x) = \int \mu(x)\,Q(x)\,dx + C.$$</div>
+
+      <p>Slutligen, dividera med $\mu(x) > 0$:</p>
+      <div class="dm">$$y(x) = \frac{1}{\mu(x)}\left(\int \mu(x)\,Q(x)\,dx + C\right),$$</div>
+
+      <p>vilket skulle visas.</p>
+      <div class="qed">$\square$</div>
+    </div>
+  </div>
+
+  <!-- ════ EXEMPEL ════ -->
+  <h2>Exempel</h2>
+  <div class="card">
+    <div class="example-box">
+      <div class="label">Exempel: Lös $y' + 2y = e^{-x}$</div>
+
+      <p style="margin-top: 12px; margin-bottom: 12px;">Vi identifierar $P(x) = 2$ och $Q(x) = e^{-x}$.</p>
+
+      <p><strong>Steg 1:</strong> Beräkna den integrerande faktorn:</p>
+      <div class="dm">$$\mu(x) = e^{\int 2\,dx} = e^{2x}.$$</div>
+
+      <p><strong>Steg 2:</strong> Multiplicera ekvationen med $\mu(x) = e^{2x}$:</p>
+      <div class="dm">$$e^{2x} \, y' + 2e^{2x} \, y = e^{2x} \cdot e^{-x} = e^{x}.$$</div>
+
+      <p><strong>Steg 3:</strong> VL är nu en derivata:</p>
+      <div class="dm">$$\frac{d}{dx}\bigl[e^{2x}\,y\bigr] = e^{x}.$$</div>
+
+      <p><strong>Steg 4:</strong> Integrera:</p>
+      <div class="dm">$$e^{2x}\,y = \int e^{x}\,dx = e^{x} + C.$$</div>
+
+      <p><strong>Steg 5:</strong> Lös ut $y$:</p>
+      <div class="dm">$$y(x) = \frac{e^{x} + C}{e^{2x}} = e^{-x} + Ce^{-2x}.$$</div>
+
+      <p style="margin-top: 12px;"><strong>Svar:</strong> $y(x) = e^{-x} + Ce^{-2x}$ är den allmänna lösningen.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

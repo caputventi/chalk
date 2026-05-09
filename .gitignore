@@ -1,0 +1,27 @@
+# Generated panel
+output/
+
+# Skill-creator eval workspaces
+*-workspace/
+
+# Personal / per-clone overrides — never push
+*.local.md
+*.local.*
+**/local/
+**/private/
+
+# Env
+.env
+.env.local
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Optional safety net: refuses commits that include personal files.
+# Enable with: git config core.hooksPath .githooks
+
+set -e
+
+bad=$(git diff --cached --name-only --diff-filter=ACM | grep -E '(\.local\.|/local/|/private/|^\.env)' || true)
+
+if [ -n "$bad" ]; then
+  echo "pre-commit: refusing to commit personal files:"
+  echo "$bad" | sed 's/^/  - /'
+  echo
+  echo "These match patterns reserved for per-clone content (.local.*, local/, private/, .env)."
+  echo "Either rename them or add to .gitignore."
+  exit 1
+fi

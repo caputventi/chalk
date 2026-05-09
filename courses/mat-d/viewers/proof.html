@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analysens huvudsats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #FAFAF8;
+    color: #1E1E2E;
+    line-height: 1.7;
+    padding: 48px 24px 80px;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .proof-header { margin-bottom: 48px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #EF4444;
+    background: rgba(239,68,68,0.08);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+
+  /* ── Section labels ── */
+  h2 {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    margin-bottom: 16px;
+    margin-top: 48px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+    margin-bottom: 12px;
+  }
+
+  /* ── Intuition ── */
+  .intuition {
+    border-left: 3px solid #4F46E5;
+    font-size: 0.975rem;
+    color: #374151;
+  }
+
+  /* ── Proof steps ── */
+  .step-grid {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    background: #4F46E5;
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+    flex-shrink: 0; margin-top: 3px;
+  }
+
+  .step-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1E1E2E;
+    margin-bottom: 2px;
+  }
+
+  .step-hint {
+    font-size: 0.78rem;
+    color: #9CA3AF;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+
+  /* ── Visual blocks ── */
+  .visual-block {
+    background: #F9FAFB;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 14px;
+  }
+
+  .visual-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    margin-bottom: 12px;
+  }
+
+  .visual-block svg { display: block; width: 100%; }
+
+  .visual-caption {
+    font-size: 0.82rem;
+    color: #6B7280;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* ── Callout ── */
+  .callout {
+    background: rgba(13,148,136,0.06);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.875rem;
+    color: #0f766e;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .callout svg { flex-shrink: 0; margin-top: 2px; }
+
+  /* ── Divider ── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #E5E7EB;
+    margin: 48px 0 0;
+  }
+
+  /* ── Formal proof ── */
+  .proof-box {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  .theorem-block {
+    background: rgba(79,70,229,0.04);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+    color: #374151;
+  }
+
+  .theorem-block .label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4F46E5;
+    margin-bottom: 8px;
+  }
+
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .proof-body .dm { margin: 20px 0; overflow-x: auto; }
+
+  .qed { text-align: right; font-size: 1.1rem; color: #9CA3AF; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ════ HEADER ════ -->
+  <div class="proof-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polygon points="6,1 7.5,4.5 11,5 8.5,7.5 9,11 6,9.5 3,11 3.5,7.5 1,5 4.5,4.5"/>
+      </svg>
+      Hög tentafrekvens — ca 2/3 tentor
+    </div>
+    <h1>Analysens huvudsats</h1>
+    <div class="meta">
+      <span>Avsnitt 3.4, sida 75</span>
+      <span>MVE740 Matematik del D</span>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION ════ -->
+  <h2>Intuition</h2>
+  <div class="card intuition">
+    Funktionen $F(x) = \int_a^x f(t)\,dt$ mäter arean under kurvan $f$ från $a$ fram till $x$.
+    När du ökar $x$ med ett litet $h$ läggs en tunn remsa till med bredd $h$ och höjd ungefär $f(x)$.
+    Ökningen är $F(x+h)-F(x) \approx h \cdot f(x)$, och derivatan av areafunktionen ger tillbaka den ursprungliga kurvan:
+    $F'(x) = f(x)$.
+  </div>
+
+  <!-- ════ BEVISSTEG MED VISUALISERINGAR ════ -->
+  <h2>Steg för steg</h2>
+
+  <!-- Steg 1 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Derivatans definition</div>
+        <div class="step-hint">"Börja alltid här — det är vad vi vill visa"</div>
+        <div class="math-line">$$F'(x) = \lim_{h \to 0} \frac{F(x+h) - F(x)}{h}$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 2 + visual: integralens additivitet -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Beräkna täljaren — integralens additivitet</div>
+        <div class="step-hint">"Arean från a till x+h = arean från a till x, plus remsan från x till x+h"</div>
+        <div class="math-line">$$F(x+h) - F(x) = \int_a^{x+h} f(t)\,dt - \int_a^x f(t)\,dt = \int_x^{x+h} f(t)\,dt$$</div>
+
+        <div class="visual-block">
+          <div class="visual-label">Visualisering — additivitet</div>
+          <!-- SVG: curve with two colored regions -->
+          <svg viewBox="0 0 560 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid lines -->
+            <line x1="60" y1="20" x2="60" y2="165" stroke="#E5E7EB" stroke-width="1"/>
+            <line x1="60" y1="165" x2="520" y2="165" stroke="#E5E7EB" stroke-width="1"/>
+
+            <!-- Filled area: a to x (indigo) -->
+            <path d="M100,165 L100,115 C130,105 160,85 190,72 C220,60 250,55 280,54 C310,54 340,57 370,62 L370,165 Z"
+                  fill="rgba(79,70,229,0.12)" stroke="none"/>
+
+            <!-- Filled area: x to x+h (amber) -->
+            <path d="M370,165 L370,62 C385,64 400,67 415,71 L415,165 Z"
+                  fill="rgba(245,158,11,0.25)" stroke="none"/>
+
+            <!-- Curve f(t) -->
+            <path d="M80,130 C110,120 140,98 170,84 C200,70 230,62 260,58 C290,55 320,55 350,58 C380,62 410,69 440,80 C470,91 490,102 510,115"
+                  stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Axes -->
+            <line x1="60" y1="165" x2="525" y2="165" stroke="#9CA3AF" stroke-width="1.5"/>
+            <line x1="60" y1="20" x2="60" y2="170" stroke="#9CA3AF" stroke-width="1.5"/>
+            <polygon points="525,162 525,168 533,165" fill="#9CA3AF"/>
+            <polygon points="57,20 63,20 60,13" fill="#9CA3AF"/>
+
+            <!-- Tick marks and labels -->
+            <line x1="100" y1="162" x2="100" y2="168" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="370" y1="162" x2="370" y2="168" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="415" y1="162" x2="415" y2="168" stroke="#6B7280" stroke-width="1.5"/>
+
+            <text x="98" y="180" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">a</text>
+            <text x="370" y="180" font-size="13" font-family="JetBrains Mono,monospace" fill="#4F46E5" text-anchor="middle">x</text>
+            <text x="415" y="180" font-size="13" font-family="JetBrains Mono,monospace" fill="#D97706" text-anchor="middle">x+h</text>
+            <text x="535" y="168" font-size="13" font-family="JetBrains Mono,monospace" fill="#9CA3AF">t</text>
+            <text x="50" y="16" font-size="13" font-family="JetBrains Mono,monospace" fill="#9CA3AF">f</text>
+
+            <!-- Area labels -->
+            <text x="235" y="130" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5" text-anchor="middle" font-weight="600">∫ₐˣ f dt</text>
+            <text x="235" y="146" font-size="11" font-family="Inter,sans-serif" fill="#6B7280" text-anchor="middle">= F(x)</text>
+            <text x="392" y="125" font-size="11" font-family="Inter,sans-serif" fill="#D97706" text-anchor="middle" font-weight="600">remsa</text>
+
+            <!-- Brace / equals annotation -->
+            <text x="290" y="26" font-size="12" font-family="Inter,sans-serif" fill="#374151" text-anchor="middle">
+              F(x+h) − F(x) =
+            </text>
+            <text x="420" y="26" font-size="12" font-family="Inter,sans-serif" fill="#D97706" text-anchor="middle" font-weight="600">
+              ∫ₓˣ⁺ʰ f dt
+            </text>
+          </svg>
+          <div class="visual-caption">
+            Den blå arean $\int_a^x f\,dt = F(x)$ är känd. Den gula remsan $\int_x^{x+h} f\,dt$ är precis vad $F(x+h)-F(x)$ är — integralens additivitet.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 3 + visual: MVT -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Medelvärdesatsen för integraler</div>
+        <div class="step-hint">"Det farliga steget — kräver att f är kontinuerlig"</div>
+        <div class="math-line">$$\exists\;\xi \in [x,\,x+h]\;\text{ s.a. }\;\int_x^{x+h} f(t)\,dt = f(\xi)\cdot h$$</div>
+
+        <div class="visual-block">
+          <div class="visual-label">Visualisering — medelvärdesatsen</div>
+          <svg viewBox="0 0 560 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid -->
+            <line x1="60" y1="20" x2="60" y2="175" stroke="#E5E7EB" stroke-width="1"/>
+            <line x1="60" y1="175" x2="520" y2="175" stroke="#E5E7EB" stroke-width="1"/>
+
+            <!-- The thin strip (actual curved area) -->
+            <path d="M280,175 L280,80 C295,77 310,75 325,74 C340,73 355,73 370,74 L370,175 Z"
+                  fill="rgba(245,158,11,0.18)" stroke="none"/>
+
+            <!-- Rectangle of equal area at f(ξ) -->
+            <rect x="280" y="77" width="90" height="98" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5,3" rx="1"/>
+
+            <!-- ξ marker on curve -->
+            <line x1="325" y1="74" x2="325" y2="175" stroke="#0D9488" stroke-width="1" stroke-dasharray="4,3"/>
+
+            <!-- Curve f(t) -->
+            <path d="M80,130 C110,120 140,100 170,86 C200,72 230,64 260,60 C290,57 320,55 350,55 C380,56 410,60 440,70 C470,80 490,92 510,106"
+                  stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Axes -->
+            <line x1="60" y1="175" x2="525" y2="175" stroke="#9CA3AF" stroke-width="1.5"/>
+            <line x1="60" y1="20" x2="60" y2="180" stroke="#9CA3AF" stroke-width="1.5"/>
+            <polygon points="525,172 525,178 533,175" fill="#9CA3AF"/>
+            <polygon points="57,20 63,20 60,13" fill="#9CA3AF"/>
+
+            <!-- Tick marks -->
+            <line x1="280" y1="172" x2="280" y2="178" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="370" y1="172" x2="370" y2="178" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="325" y1="172" x2="325" y2="178" stroke="#0D9488" stroke-width="1.5"/>
+
+            <!-- Labels -->
+            <text x="280" y="192" font-size="13" font-family="JetBrains Mono,monospace" fill="#D97706" text-anchor="middle">x</text>
+            <text x="370" y="192" font-size="13" font-family="JetBrains Mono,monospace" fill="#D97706" text-anchor="middle">x+h</text>
+            <text x="325" y="192" font-size="13" font-family="JetBrains Mono,monospace" fill="#0D9488" text-anchor="middle">ξ</text>
+            <text x="535" y="178" font-size="13" font-family="JetBrains Mono,monospace" fill="#9CA3AF">t</text>
+            <text x="50" y="16" font-size="13" font-family="JetBrains Mono,monospace" fill="#9CA3AF">f</text>
+
+            <!-- f(ξ) horizontal dashed line -->
+            <line x1="60" y1="77" x2="280" y2="77" stroke="#0D9488" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="54" y="81" font-size="12" font-family="JetBrains Mono,monospace" fill="#0D9488" text-anchor="end">f(ξ)</text>
+
+            <!-- Dimension arrows -->
+            <!-- h arrow -->
+            <line x1="280" y1="200" x2="370" y2="200" stroke="#D97706" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+            <text x="325" y="208" font-size="11" font-family="JetBrains Mono,monospace" fill="#D97706" text-anchor="middle">h</text>
+
+            <!-- height arrow -->
+            <line x1="460" y1="77" x2="460" y2="175" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="472" y="131" font-size="11" font-family="Inter,sans-serif" fill="#0D9488">f(ξ)</text>
+
+            <!-- = sign annotation -->
+            <text x="195" y="110" font-size="13" font-family="Inter,sans-serif" fill="#374151" text-anchor="middle">
+              area remsa
+            </text>
+            <text x="195" y="126" font-size="13" font-family="Inter,sans-serif" fill="#374151" text-anchor="middle">
+              = f(ξ) · h
+            </text>
+
+            <defs>
+              <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6" stroke="#D97706" stroke-width="1" fill="none"/>
+              </marker>
+            </defs>
+          </svg>
+          <div class="visual-caption">
+            Medelvärdesatsen garanterar att det finns ett $\xi$ så att den gula remsan har exakt samma area som rektangeln med höjd $f(\xi)$ och bredd $h$. Det kräver att $f$ är kontinuerlig på $[x, x+h]$.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 4 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Tag gränsen</div>
+        <div class="step-hint">"$h$ förkortas bort, $\xi$ kläms mot $x$, kontinuitet ger $f(\xi) \to f(x)$"</div>
+        <div class="math-line">$$F'(x) = \lim_{h\to 0} \frac{h \cdot f(\xi)}{h} = \lim_{h\to 0} f(\xi) = f(x)$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 0;">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="8" cy="8" r="7"/>
+      <line x1="8" y1="7" x2="8" y2="11"/>
+      <circle cx="8" cy="5" r="0.5" fill="currentColor"/>
+    </svg>
+    Varför behövs kontinuitet? Eftersom $\xi \in [x,\, x+h]$ tvingas $\xi \to x$ när $h \to 0$. Att $f(\xi) \to f(x)$ kräver att $f$ är kontinuerlig i $x$ — det är precis vad satsen antar.
+  </div>
+
+  <!-- ════ FORMELLT BEVIS (som i boken) ════ -->
+  <hr class="section-divider">
+  <h2>Formellt bevis — som i boken</h2>
+
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Sats (Analysens huvudsats) — Avsnitt 3.4, s. 75</div>
+      Antag att $f$ är en kontinuerlig funktion på det slutna intervallet $[a,b]$, och definiera funktionen $F$ på $[a,b]$ genom
+      $$F(x) = \int_a^x f(t)\,dt.$$
+      Då är $F$ deriverbar och en primitiv funktion till $f$, det vill säga $F'(x) = f(x)$.
+    </div>
+
+    <div class="proof-body">
+      <p><em>Bevis.</em> Enligt definitionen av derivata är</p>
+      <div class="dm">$$F'(x) = \lim_{h \to 0} \frac{F(x+h) - F(x)}{h}.$$</div>
+
+      <p>Vi studerar täljaren:</p>
+      <div class="dm">$$F(x+h) - F(x) = \int_a^{x+h} f(t)\,dt - \int_a^x f(t)\,dt = \int_a^x f(t)\,dt + \int_x^{x+h} f(t)\,dt - \int_a^x f(t)\,dt = \int_x^{x+h} f(t)\,dt.$$</div>
+
+      <p>Enligt integralkalkylens medelvärdesats finns det ett tal $\xi \in [x, x+h]$ (som beror på $h$) sådant att</p>
+      <div class="dm">$$\int_x^{x+h} f(t)\,dt = f(\xi) \cdot ((x+h) - x) = h \cdot f(\xi),$$</div>
+
+      <p>och eftersom $x \leq \xi \leq x+h$ måste $\xi \to x$ då $h \to 0$. Eftersom $f$ är kontinuerlig medför detta att $f(\xi) \to f(x)$ då $h \to 0$. Vi får</p>
+      <div class="dm">$$F'(x) = \lim_{h \to 0} \frac{F(x+h) - F(x)}{h} = \lim_{h \to 0} \frac{h \cdot f(\xi)}{h} = \lim_{h \to 0} f(\xi) = f(x),$$</div>
+
+      <p>vilket skulle visas.</p>
+      <div class="qed">$\square$</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

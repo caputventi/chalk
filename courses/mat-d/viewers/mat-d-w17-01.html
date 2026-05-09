@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotation av $y = 1/(x+2)$ — Ö4.16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  .ex-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; background: rgba(245,158,11,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+  .problem { border-left: 3px solid #F59E0B; background: rgba(245,158,11,0.04); font-size: 0.95rem; color: #374151; }
+  .problem .prob-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; margin-bottom: 8px; }
+  .problem ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  .problem li { margin: 6px 0; }
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.78rem; color: #6B7280; margin-top: 10px; font-style: italic; }
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .callout.warn { background: rgba(239,68,68,0.06); color: #991b1b; }
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .part-label { font-weight: 600; color: #4F46E5; margin-top: 18px; margin-bottom: 6px; }
+  .answer { font-weight: 600; color: #0D9488; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ex-header">
+    <div class="badge">Skal vs. skiva</div>
+    <h1>Rotation av $y = \dfrac{1}{x+2}$ kring x- och y-axeln</h1>
+    <div class="meta">
+      <span>Övning 4.16</span>
+      <span>MVE740 Matematik del D</span>
+      <span>Vecka 17 — RÖ 7</span>
+    </div>
+  </div>
+
+  <h2>Problem</h2>
+  <div class="card problem">
+    <div class="prob-label">Ö4.16</div>
+    Ett område begränsas av kurvan $y = \dfrac{1}{x+2}$, positiva x-axeln, positiva y-axeln och linjen $x = 1$. Beräkna volymerna av de kroppar som alstras då området roterar kring
+    <ul>
+      <li><b>a)</b> $x$-axeln</li>
+      <li><b>b)</b> $y$-axeln</li>
+    </ul>
+  </div>
+
+  <h2>Intuition</h2>
+  <div class="card intuition">
+    Området är ett "kilformat" band under en avtagande kurva från $(0, 1/2)$ till $(1, 1/3)$. a) Skivmetod kring x-axeln är direkt — integrera $(1/(x+2))^2$. b) Kring y-axeln är skalmetoden mycket enklare än skivmetoden, eftersom kurvan möter $x = 1$ vid $y = 1/3$ och skivmetoden då måste splittras vid den brytpunkten.
+  </div>
+
+  <h2>Steg för steg — a) rotation kring x-axeln</h2>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Sätt upp skivintegralen</div>
+        <div class="math-line">$$V_x = \pi\int_0^1 \left(\dfrac{1}{x+2}\right)^2 dx = \pi\int_0^1 (x+2)^{-2}\,dx$$</div>
+        <div class="visual-block">
+          <div class="visual-label">Området och kurvan på $[0, 1]$</div>
+          <svg id="svg-w17-01-region" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="180" x2="540" y2="180" stroke="#9CA3AF" stroke-width="1.5"/>
+            <line x1="40" y1="20"  x2="40"  y2="190" stroke="#9CA3AF" stroke-width="1.5"/>
+            <polygon points="540,177 540,183 548,180" fill="#9CA3AF"/>
+            <polygon points="37,20 43,20 40,13" fill="#9CA3AF"/>
+            <line x1="440" y1="177" x2="440" y2="183" stroke="#6B7280" stroke-width="1.5"/>
+            <text x="40" y="198" font-size="12" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">0</text>
+            <text x="440" y="198" font-size="12" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">1</text>
+            <text x="30" y="184" font-size="12" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="end">0</text>
+            <text x="30" y="44" font-size="12" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="end">1/2</text>
+            <text x="30" y="96" font-size="12" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="end">1/3</text>
+            <line x1="40" y1="40" x2="540" y2="40" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="40" y1="93" x2="540" y2="93" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="290" y="55" font-size="13" font-family="Inter,sans-serif" fill="#4F46E5" text-anchor="middle">y = 1/(x+2)</text>
+          </svg>
+          <script>
+            (function() {
+              var svg = document.getElementById('svg-w17-01-region');
+              var ns = 'http://www.w3.org/2000/svg';
+              var vw = 560, vh = 220;
+              var xMin = 0, xMax = 1.1, yMin = 0, yMax = 0.55;
+              var padL = 40, padR = 20, padT = 20, padB = 40;
+              function mx(x) { return padL + (x - xMin) / (xMax - xMin) * (vw - padL - padR); }
+              function my(y) { return (vh - padB) - (y - yMin) / (yMax - yMin) * (vh - padT - padB); }
+              var f = function(x) { return 1 / (x + 2); };
+              // Fill region
+              var d = 'M' + mx(0).toFixed(1) + ',' + my(0).toFixed(1);
+              for (var i = 0; i <= 60; i++) {
+                var x = (i / 60);
+                d += 'L' + mx(x).toFixed(1) + ',' + my(f(x)).toFixed(1);
+              }
+              d += 'L' + mx(1).toFixed(1) + ',' + my(0).toFixed(1) + 'Z';
+              var fill = document.createElementNS(ns, 'path');
+              fill.setAttribute('d', d);
+              fill.setAttribute('fill', 'rgba(245,158,11,0.18)');
+              fill.setAttribute('stroke', 'none');
+              svg.insertBefore(fill, svg.firstChild);
+              // Curve
+              var cd = '';
+              for (var i = 0; i <= 80; i++) {
+                var x = (i / 80) * 1.1;
+                cd += (i === 0 ? 'M' : 'L') + mx(x).toFixed(1) + ',' + my(f(x)).toFixed(1);
+              }
+              var curve = document.createElementNS(ns, 'path');
+              curve.setAttribute('d', cd);
+              curve.setAttribute('stroke', '#4F46E5');
+              curve.setAttribute('stroke-width', '2');
+              curve.setAttribute('fill', 'none');
+              svg.appendChild(curve);
+            })();
+          </script>
+          <div class="visual-caption">Orange område roterar. Brytpunkt $y = 1/3$ blir avgörande för skivmetoden kring y-axeln (se b).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Integrera och sätt in</div>
+        <div class="step-hint">"Primitiv $-(x+2)^{-1}$"</div>
+        <div class="math-line">$$V_x = \pi\left[-\dfrac{1}{x+2}\right]_0^1 = \pi\left(-\dfrac{1}{3} + \dfrac{1}{2}\right) = \dfrac{\pi}{6}$$</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Steg för steg — b) rotation kring y-axeln</h2>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Skalmetoden</div>
+        <div class="step-hint">"Skal med radie $x$, höjd $f(x) = 1/(x+2)$, tjocklek $dx$"</div>
+        <div class="math-line">$$V_y = 2\pi\int_0^1 x\cdot \dfrac{1}{x+2}\,dx$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Omskrivning av integranden</div>
+        <div class="step-hint">"Polynomdivision: $\dfrac{x}{x+2} = 1 - \dfrac{2}{x+2}$"</div>
+        <div class="math-line">$$\int_0^1 \left(1 - \dfrac{2}{x+2}\right)dx = \bigl[x - 2\ln(x+2)\bigr]_0^1 = (1 - 2\ln 3) - (-2\ln 2) = 1 - 2\ln(3/2)$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Slutvärde</div>
+        <div class="math-line">$$V_y = 2\pi\bigl(1 - 2\ln(3/2)\bigr) = \pi\bigl(2 + 4\ln(2/3)\bigr) \approx 1{,}19$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card callout warn">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v5M9 13h0"/></svg>
+    <div><b>Konflikt med facit:</b> boken anger $V_y = \pi(5/3 + 4\ln(2/3)) \approx 0{,}14$, dvs. $\pi/3$ mindre än vårt svar. Pappus sats och skivmetoden ger båda samma värde som vårt — facit verkar ha tappat bort disken $y \in [0, 1/3]$. Verifiera mot bilden innan lektionen.</div>
+  </div>
+
+  <div class="card callout">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v5M9 13h0"/></svg>
+    <div><b>Varför skal istället för skiva på b):</b> kurvan möter $x = 1$ vid $y = 1/3$. Skivmetoden kräver splittring vid $y = 1/3$ (två delintegraler). Skalen hanterar hela området i en enda integral.</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <h2>Lösning — som i boken</h2>
+  <div class="proof-box">
+    <div class="part-label">a)</div>
+    $$V_x = \pi\int_0^1 (x+2)^{-2}\,dx = \pi\left[-\dfrac{1}{x+2}\right]_0^1 = \dfrac{\pi}{6}\;\text{ve}$$
+
+    <div class="part-label">b) (egen uträkning — se konfliktmarkering)</div>
+    $$V_y = 2\pi\int_0^1 \dfrac{x}{x+2}\,dx = \pi\bigl(2 + 4\ln(2/3)\bigr)\;\text{ve}$$
+
+    <p><span class="answer">Svar:</span> a) $V_x = \dfrac{\pi}{6}$ ve, b) $V_y = \pi(2 + 4\ln(2/3))$ ve (facit anger $\pi(5/3 + 4\ln(2/3))$; verifiera).</p>
+  </div>
+
+</div>
+</body>
+</html>

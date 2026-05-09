@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konvergent serie medför a_k → 0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+
+  .proof-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #EF4444; background: rgba(239,68,68,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.82rem; color: #6B7280; margin-top: 10px; line-height: 1.5; }
+
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .callout svg { flex-shrink: 0; margin-top: 2px; }
+
+  .callout.warning { background: rgba(239,68,68,0.06); color: #991b1b; }
+  .callout.warning svg { stroke: #991b1b; }
+
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .theorem-block { background: rgba(79,70,229,0.04); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 0.95rem; color: #374151; }
+  .theorem-block .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; margin-bottom: 8px; }
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .proof-body .dm { margin: 20px 0; overflow-x: auto; }
+  .qed { text-align: right; font-size: 1.1rem; color: #9CA3AF; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ════ HEADER ════ -->
+  <div class="proof-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polygon points="6,1 7.5,4.5 11,5 8.5,7.5 9,11 6,9.5 3,11 3.5,7.5 1,5 4.5,4.5"/>
+      </svg>
+      Kan komma som tentafråga (2-3p)
+    </div>
+    <h1>Konvergent serie medför $a_k \to 0$</h1>
+    <div class="meta">
+      <span>Avsnitt 1.3</span>
+      <span>MVE740 Matematik del D</span>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 1 — Staircase ════ -->
+  <h2>Intuition 1 — Partialsummor som trappa</h2>
+  <div class="card intuition">
+    Partialsumman $S_n = a_1 + a_2 + \ldots + a_n$ är en "trappa" där varje steg upp har höjd $a_n$. Om serien konvergerar planar trappan ut — den närmar sig ett fast värde $S$. För att trappan ska plana ut måste stegen bli mindre och mindre. Därför måste $a_n \to 0$.
+  </div>
+
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — partialsummor som stigande trappa mot limit</div>
+      <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Axes -->
+        <line x1="60" y1="240" x2="520" y2="240" stroke="#9CA3AF" stroke-width="1.2"/>
+        <line x1="60" y1="40"  x2="60"  y2="240" stroke="#9CA3AF" stroke-width="1.2"/>
+
+        <!-- Axis labels -->
+        <text x="40" y="255" font-size="11" font-family="Inter,sans-serif" fill="#6B7280" text-anchor="middle">0</text>
+        <text x="535" y="255" font-size="11" font-family="Inter,sans-serif" fill="#6B7280">n</text>
+        <text x="35" y="35" font-size="11" font-family="Inter,sans-serif" fill="#6B7280">$S_n$</text>
+
+        <!-- Horizontal dashed limit line at S ≈ 1.9 units (38 pixels from top = 190 from bottom) -->
+        <line x1="60" y1="85" x2="520" y2="85" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="40" y="88" font-size="11" font-family="Inter,sans-serif" fill="#0D9488" font-weight="600">S</text>
+
+        <!-- Staircase: S_1, S_2, ..., S_6 converging to S -->
+        <!-- S_1 = 1.0 (50px up from 240), S_2 = 1.5, S_3 = 1.75, S_4 = 1.875, S_5 = 1.9375, S_6 ≈ 1.97 -->
+        <g stroke="#4F46E5" stroke-width="1.8" fill="none">
+          <!-- Vertical step 1 to S_1 -->
+          <line x1="100" y1="240" x2="100" y2="190"/>
+          <!-- Horizontal step to next -->
+          <line x1="100" y1="190" x2="150" y2="190"/>
+
+          <!-- Vertical step 2 to S_2 -->
+          <line x1="150" y1="190" x2="150" y2="145"/>
+          <line x1="150" y1="145" x2="200" y2="145"/>
+
+          <!-- Vertical step 3 to S_3 -->
+          <line x1="200" y1="145" x2="200" y2="120"/>
+          <line x1="200" y1="120" x2="250" y2="120"/>
+
+          <!-- Vertical step 4 to S_4 -->
+          <line x1="250" y1="120" x2="250" y2="105"/>
+          <line x1="250" y1="105" x2="300" y2="105"/>
+
+          <!-- Vertical step 5 to S_5 -->
+          <line x1="300" y1="105" x2="300" y2="94"/>
+          <line x1="300" y1="94" x2="350" y2="94"/>
+
+          <!-- Vertical step 6 to S_6 -->
+          <line x1="350" y1="94" x2="350" y2="87"/>
+          <line x1="350" y1="87" x2="400" y2="87"/>
+        </g>
+
+        <!-- Step height annotations (a_1, a_2, ...) -->
+        <g font-family="Inter,sans-serif" font-size="10" fill="#D97706" font-weight="600">
+          <text x="110" y="215">$a_1$</text>
+          <text x="160" y="168">$a_2$</text>
+          <text x="210" y="133">$a_3$</text>
+          <text x="260" y="113">$a_4$</text>
+          <text x="310" y="100">$a_5$</text>
+          <text x="360" y="89">$a_6$</text>
+        </g>
+
+        <!-- Annotations for S_n values -->
+        <g font-family="JetBrains Mono,monospace" font-size="10" fill="#4F46E5">
+          <text x="98" y="260">$S_1$</text>
+          <text x="148" y="260">$S_2$</text>
+          <text x="198" y="260">$S_3$</text>
+          <text x="248" y="260">$S_4$</text>
+          <text x="298" y="260">$S_5$</text>
+          <text x="348" y="260">$S_6$</text>
+        </g>
+
+        <!-- Arrow showing convergence -->
+        <path d="M 420,87 Q 450,85 480,85" stroke="#0D9488" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+        <text x="440" y="75" font-size="10" font-family="Inter,sans-serif" fill="#0D9488">konvergerar</text>
+
+        <!-- Arrow marker definition -->
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <polygon points="0 0, 10 3, 0 6" fill="#0D9488"/>
+          </marker>
+        </defs>
+      </svg>
+      <div class="visual-caption">
+        Trappan stiger mot det horisontella gränsvärdet $S$ (blå stipplad linje). Stegen $a_1, a_2, a_3, \ldots$ blir mindre och mindre. Eftersom trappan planar ut (höjden mellan $S_n$ och $S_{n-1}$ minskar) måste stegen konvergera mot noll.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 2 — Difference of consecutive partial sums ════ -->
+  <h2>Intuition 2 — Differens mellan grannpartialsummor</h2>
+  <div class="card intuition">
+    Termen $a_n$ är exakt differensen mellan två på varandra följande partialsummor: $a_n = S_n - S_{n-1}$. Om båda $S_n$ och $S_{n-1}$ konvergerar mot samma värde $S$, så måste differensen mellan dem gå mot noll. Därför $a_n \to 0$.
+  </div>
+
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — två närliggande partialsummor närmar sig samma punkt</div>
+      <svg viewBox="0 0 560 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Number line -->
+        <line x1="60" y1="100" x2="520" y2="100" stroke="#9CA3AF" stroke-width="1.2"/>
+        <text x="40" y="105" font-size="11" font-family="Inter,sans-serif" fill="#6B7280">0</text>
+
+        <!-- Limit point S (around x=450) -->
+        <circle cx="450" cy="100" r="5" fill="#0D9488"/>
+        <text x="450" y="125" font-size="12" font-family="Inter,sans-serif" fill="#0D9488" font-weight="600" text-anchor="middle">S</text>
+
+        <!-- S_{n-1} point (left, closer to S) at x=420 -->
+        <circle cx="420" cy="100" r="4" fill="#4F46E5" fill-opacity="0.7"/>
+        <text x="420" y="75" font-size="11" font-family="JetBrains Mono,monospace" fill="#4F46E5" text-anchor="middle">$S_{n-1}$</text>
+
+        <!-- S_n point (right, between S_{n-1} and S) at x=440 -->
+        <circle cx="440" cy="100" r="4" fill="#4F46E5"/>
+        <text x="440" y="75" font-size="11" font-family="JetBrains Mono,monospace" fill="#4F46E5" text-anchor="middle">$S_n$</text>
+
+        <!-- Arrow from S_{n-1} to S_n labeled a_n -->
+        <path d="M 423,100 L 437,100" stroke="#D97706" stroke-width="2" fill="none" marker-end="url(#arrowhead-amber)"/>
+        <text x="430" y="88" font-size="11" font-family="Inter,sans-serif" fill="#D97706" font-weight="600" text-anchor="middle">$a_n$</text>
+
+        <!-- As n increases, both points approach S: show multiple iterations -->
+        <!-- n=10: S_{n-1} at 430, S_n at 445 -->
+        <g opacity="0.5">
+          <circle cx="430" cy="135" r="3" fill="#4F46E5"/>
+          <circle cx="445" cy="135" r="3" fill="#4F46E5"/>
+          <path d="M 432,135 L 444,135" stroke="#D97706" stroke-width="1.5" fill="none"/>
+          <text x="438" y="155" font-size="9" font-family="Inter,sans-serif" fill="#9CA3AF" text-anchor="middle">$a_{10}$ (mindre)</text>
+        </g>
+
+        <!-- n=100: S_{n-1} at 448, S_n at 449.5 -->
+        <g opacity="0.4">
+          <circle cx="448" cy="160" r="2.5" fill="#4F46E5"/>
+          <circle cx="449.5" cy="160" r="2.5" fill="#4F46E5"/>
+          <path d="M 448.7,160 L 449.3,160" stroke="#D97706" stroke-width="1" fill="none"/>
+          <text x="448.5" y="178" font-size="8" font-family="Inter,sans-serif" fill="#9CA3AF" text-anchor="middle">$a_{100}$ (ännu mindre)</text>
+        </g>
+
+        <!-- Arrow marker definition -->
+        <defs>
+          <marker id="arrowhead-amber" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <polygon points="0 0, 10 3, 0 6" fill="#D97706"/>
+          </marker>
+        </defs>
+      </svg>
+      <div class="visual-caption">
+        Båda punkterna $S_n$ och $S_{n-1}$ rör sig närmare och närmare gränsvärdet $S$. Pilen mellan dem representerar $a_n = S_n - S_{n-1}$. När båda punkterna närmar sig samma värde $S$ måste pilen krympa. Därför $a_n \to 0$.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 3 — The contrapositive ════ -->
+  <h2>Intuition 3 — Kontrapositivet (användbara för att bevisa divergens)</h2>
+  <div class="card intuition">
+    Omvändningen av satsen är ofta mer användbar: om termerna $a_k$ inte går mot noll kan trappan inte plana ut, så den kan inte konvergera. Detta är ett kraftfullt verktyg för att bevisa att en serie <strong>divergerar</strong>. Exempel: serien $\sum (-1)^k$ divergerar eftersom $a_k$ växlar mellan $+1$ och $-1$ och går aldrig mot noll.
+  </div>
+
+  <!-- ════ STEG FÖR STEG ════ -->
+  <h2>Steg för steg</h2>
+
+  <!-- Steg 1 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Antag att serien konvergerar</div>
+        <div class="step-hint">"Startpunkt: vi vet att $S_n \to S$ för något ändligt värde $S$"</div>
+        <div class="math-line">Antag att $\displaystyle\sum_{k=1}^{\infty} a_k$ konvergerar, vilket betyder att partialsummorna $S_n = \sum_{k=1}^n a_k$ konvergerar mot något gränsvärde $S$ när $n \to \infty$.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 2 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Skriv $a_n$ som differens av två partialsummor</div>
+        <div class="step-hint">"För $n \geq 2$ kan vi alltid skriva termen på detta sätt"</div>
+        <div class="math-line">För varje $n \geq 2$ gäller</div>
+        <div class="math-line">$$a_n = S_n - S_{n-1}.$$</div>
+        <div class="math-line">Detta följer direkt från definitionen av partialsumma.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 3 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Använd gränsvärdesregler</div>
+        <div class="step-hint">"Båda $S_n$ och $S_{n-1}$ går mot samma värde $S$"</div>
+        <div class="math-line">Eftersom både $S_n$ och $S_{n-1}$ konvergerar mot $S$ när $n \to \infty$, och gränsvärdet av en differens är skillnaden av gränsvärden, får vi</div>
+        <div class="math-line">$$\lim_{n \to \infty} a_n = \lim_{n \to \infty} (S_n - S_{n-1}) = \lim_{n \to \infty} S_n - \lim_{n \to \infty} S_{n-1} = S - S = 0.$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 4 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Slutsats</div>
+        <div class="step-hint">"Vi har visat vad vi ville"</div>
+        <div class="math-line">Vi har bevisat att $\displaystyle\lim_{n \to \infty} a_n = 0$.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ FORMELLT BEVIS ════ -->
+  <hr class="section-divider">
+  <h2>Formellt bevis — som i boken</h2>
+
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Sats (Divergenstestet) — Avsnitt 1.3</div>
+      Om serien $\displaystyle\sum_{k=1}^{\infty} a_k$ konvergerar, så gäller
+      $$\lim_{k \to \infty} a_k = 0.$$
+      Ekvivalent (kontrapositivt): Om $a_k \not\to 0$ så divergerar serien.
+    </div>
+
+    <div class="proof-body">
+      <p><em>Bevis.</em> Antag att serien $\displaystyle\sum_{k=1}^{\infty} a_k$ konvergerar, säg mot värdet $S$. Det betyder att partialsummorna konvergerar:</p>
+      <div class="dm">$$\lim_{n \to \infty} S_n = S, \quad \text{där} \quad S_n = \sum_{k=1}^n a_k.$$</div>
+
+      <p>För varje $n \geq 2$ kan vi skriva den $n$:te termen som differensen mellan två på varandra följande partialsummor:</p>
+      <div class="dm">$$a_n = S_n - S_{n-1}.$$</div>
+
+      <p>Eftersom båda $S_n$ och $S_{n-1}$ konvergerar mot samma värde $S$ när $n \to \infty$, följer det av gränsvärdesreglerna (för skillnad) att</p>
+      <div class="dm">$$\lim_{n \to \infty} a_n = \lim_{n \to \infty} (S_n - S_{n-1}) = S - S = 0.$$</div>
+
+      <p>Därmed är satsen bevisad.</p>
+      <div class="qed">$\square$</div>
+    </div>
+  </div>
+
+  <!-- ════ WARNING: omvändningen gäller inte ════ -->
+  <div class="callout warning" style="margin-top: 36px;">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M8 1L14 14H2Z"/>
+      <line x1="8" y1="6" x2="8" y2="10"/>
+      <circle cx="8" cy="12" r="0.5" fill="currentColor"/>
+    </svg>
+    <strong>Varning:</strong> Omvändningen gäller <em>inte</em>. Om $a_k \to 0$ är det <em>inte</em> säkert att serien konvergerar. Motexempel: den harmoniska serien $\displaystyle\sum_{k=1}^{\infty} \frac{1}{k}$ har $\frac{1}{k} \to 0$ men divergerar. Man kan ha små termer som summeras till oändlighet.
+  </div>
+
+</div>
+</body>
+</html>

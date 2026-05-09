@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varför är integralen av tan x = −ln|cos x| + C?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  .ex-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; background: rgba(79,70,229,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.82rem; color: #6B7280; margin-top: 10px; line-height: 1.5; }
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+  .callout svg { flex-shrink: 0; margin-top: 2px; }
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .theorem-block { background: rgba(79,70,229,0.04); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 0.95rem; color: #374151; }
+  .theorem-block .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; margin-bottom: 8px; }
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .answer { font-weight: 600; color: #0D9488; }
+  .qed { text-align: right; font-size: 1.2rem; color: #4F46E5; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ex-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="4"/></svg>
+      Integrationsteknik
+    </div>
+    <h1>Varfor ar $\displaystyle\int \tan x\,dx = -\ln|\cos x| + C$?</h1>
+    <div class="meta">
+      <span>Avsnitt 3.4</span>
+      <span>MVE740 Matematik del D</span>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- INTUITION 1: tan = sin/cos — substitution med u = cos x      -->
+  <!-- ============================================================ -->
+
+  <h2>Intuition 1 — Skriv om som brak</h2>
+  <div class="card intuition">
+    Hela tricket: $\tan x = \dfrac{\sin x}{\cos x}$. Namnaren ar $\cos x$ och dess derivata $-\sin x$ star redan i taljaren (med omvant tecken). Det ar exakt formen for substitution med $u = \cos x$. Integralen blir en enkel $\int \frac{du}{u}$.
+  </div>
+
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — $\tan x$ som kvot $\sin x / \cos x$</div>
+      <svg id="viz-tanx" viewBox="0 0 560 280" fill="none">
+        <!-- Static: axes -->
+        <line x1="40" y1="140" x2="530" y2="140" stroke="#9CA3AF" stroke-width="1"/>
+        <line x1="285" y1="10" x2="285" y2="270" stroke="#9CA3AF" stroke-width="1"/>
+        <polygon points="530,138 530,142 536,140" fill="#9CA3AF"/>
+        <polygon points="283,10 287,10 285,4" fill="#9CA3AF"/>
+        <!-- Tick marks -->
+        <line x1="163" y1="137" x2="163" y2="143" stroke="#6B7280" stroke-width="1"/>
+        <line x1="407" y1="137" x2="407" y2="143" stroke="#6B7280" stroke-width="1"/>
+        <text x="163" y="158" font-size="11" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">-π/2</text>
+        <text x="407" y="158" font-size="11" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">π/2</text>
+        <text x="285" y="158" font-size="11" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">0</text>
+        <!-- Labels positioned after curves render -->
+        <text x="460" y="30" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5" font-weight="600">tan x</text>
+        <text x="460" y="100" font-size="11" font-family="Inter,sans-serif" fill="#D97706">sin x</text>
+        <text x="460" y="120" font-size="11" font-family="Inter,sans-serif" fill="#0D9488">cos x</text>
+      </svg>
+      <script>
+      (function() {
+        var svg = document.getElementById('viz-tanx');
+        var ns = 'http://www.w3.org/2000/svg';
+        var xMin = -1.8, xMax = 1.8, yMin = -4, yMax = 4;
+        var padL = 40, padR = 30, padT = 10, padB = 30;
+        var vw = 560, vh = 280;
+        function mx(x) { return padL + (x - xMin) / (xMax - xMin) * (vw - padL - padR); }
+        function my(y) { return (vh - padB) - (y - yMin) / (yMax - yMin) * (vh - padT - padB); }
+
+        function drawCurve(fn, x0, x1, color, width, dash) {
+          var steps = 200, dx = (x1 - x0) / steps;
+          var segments = [], seg = '';
+          for (var i = 0; i <= steps; i++) {
+            var x = x0 + i * dx;
+            var y = fn(x);
+            var sy = my(y);
+            if (sy < -50 || sy > vh + 50) { if (seg) { segments.push(seg); seg = ''; } continue; }
+            seg += (seg === '' ? 'M' : 'L') + mx(x).toFixed(1) + ',' + Math.max(-10, Math.min(vh+10, sy)).toFixed(1);
+          }
+          if (seg) segments.push(seg);
+          segments.forEach(function(d) {
+            var path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', d);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', String(width));
+            path.setAttribute('stroke-linecap', 'round');
+            if (dash) path.setAttribute('stroke-dasharray', dash);
+            svg.appendChild(path);
+          });
+        }
+
+        // sin x (amber, dashed)
+        drawCurve(function(x){ return Math.sin(x); }, -1.7, 1.7, '#D97706', 1.8, '6 4');
+        // cos x (teal, dashed)
+        drawCurve(function(x){ return Math.cos(x); }, -1.7, 1.7, '#0D9488', 1.8, '6 4');
+        // tan x (indigo, solid) — two branches
+        drawCurve(function(x){ return Math.tan(x); }, -1.5, 1.5, '#4F46E5', 2.5, '');
+      })();
+      </script>
+      <p class="visual-caption">
+        $\tan x$ (indigo) ar kvoten $\sin x / \cos x$. Nar $\cos x \to 0$ exploderear $\tan x$ mot $\pm\infty$.
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- INTUITION 2: derivatan av ln|cos x| ger tillbaka tan x       -->
+  <!-- ============================================================ -->
+
+  <h2>Intuition 2 — Baklanges: derivera svaret</h2>
+  <div class="card intuition">
+    Om $F(x) = -\ln|\cos x|$, vad ar $F'(x)$? Kedjeregeln: yttre derivata $-\frac{1}{\cos x}$, inre derivata $-\sin x$. Produkten: $\frac{\sin x}{\cos x} = \tan x$. Klart! Svaret <em>maste</em> vara ratt, for att derivera det ger tillbaka $\tan x$.
+  </div>
+
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — $F(x) = -\ln|\cos x|$ och dess derivata $\tan x$</div>
+      <svg id="viz-lncos" viewBox="0 0 560 300" fill="none">
+        <line x1="40" y1="150" x2="530" y2="150" stroke="#9CA3AF" stroke-width="1"/>
+        <line x1="285" y1="10" x2="285" y2="290" stroke="#9CA3AF" stroke-width="1"/>
+        <polygon points="530,148 530,152 536,150" fill="#9CA3AF"/>
+        <polygon points="283,10 287,10 285,4" fill="#9CA3AF"/>
+        <line x1="163" y1="147" x2="163" y2="153" stroke="#6B7280" stroke-width="1"/>
+        <line x1="407" y1="147" x2="407" y2="153" stroke="#6B7280" stroke-width="1"/>
+        <text x="163" y="168" font-size="11" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">-π/2</text>
+        <text x="407" y="168" font-size="11" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">π/2</text>
+        <text x="285" y="168" font-size="11" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">0</text>
+        <text x="470" y="28" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5" font-weight="600">tan x = F'(x)</text>
+        <text x="470" y="48" font-size="12" font-family="Inter,sans-serif" fill="#D97706" font-weight="600">F(x) = -ln|cos x|</text>
+      </svg>
+      <script>
+      (function() {
+        var svg = document.getElementById('viz-lncos');
+        var ns = 'http://www.w3.org/2000/svg';
+        var xMin = -1.8, xMax = 1.8, yMin = -4, yMax = 4;
+        var padL = 40, padR = 30, padT = 10, padB = 30;
+        var vw = 560, vh = 300;
+        function mx(x) { return padL + (x - xMin) / (xMax - xMin) * (vw - padL - padR); }
+        function my(y) { return (vh - padB) - (y - yMin) / (yMax - yMin) * (vh - padT - padB); }
+
+        function drawCurve(fn, x0, x1, color, width, dash) {
+          var steps = 300, dx = (x1 - x0) / steps;
+          var segments = [], seg = '';
+          for (var i = 0; i <= steps; i++) {
+            var x = x0 + i * dx;
+            var y = fn(x);
+            if (!isFinite(y)) { if (seg) { segments.push(seg); seg = ''; } continue; }
+            var sy = my(y);
+            if (sy < -50 || sy > vh + 50) { if (seg) { segments.push(seg); seg = ''; } continue; }
+            seg += (seg === '' ? 'M' : 'L') + mx(x).toFixed(1) + ',' + Math.max(-10, Math.min(vh+10, sy)).toFixed(1);
+          }
+          if (seg) segments.push(seg);
+          segments.forEach(function(d) {
+            var path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', d);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', String(width));
+            path.setAttribute('stroke-linecap', 'round');
+            if (dash) path.setAttribute('stroke-dasharray', dash);
+            svg.appendChild(path);
+          });
+        }
+
+        // F(x) = -ln|cos x| (amber)
+        drawCurve(function(x){ return -Math.log(Math.abs(Math.cos(x))); }, -1.5, 1.5, '#D97706', 2.5, '');
+        // tan x (indigo)
+        drawCurve(function(x){ return Math.tan(x); }, -1.5, 1.5, '#4F46E5', 2.5, '');
+      })();
+      </script>
+      <p class="visual-caption">
+        $F(x) = -\ln|\cos x|$ (orange) ar alltid $\ge 0$ och symmetrisk. Dess lutning i varje punkt ar exakt $\tan x$ (indigo). Vid $x = 0$: $F = 0$, lutning $= 0$.
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- INTUITION 3: area under tan x ackumuleras som -ln|cos x|     -->
+  <!-- ============================================================ -->
+
+  <h2>Intuition 3 — Arean valjer sig</h2>
+  <div class="card intuition">
+    Tank pa den bestamda integralen $\int_0^a \tan x\,dx$ for vaxande $a$. Nar $a$ okar fran 0 mot $\pi/2$ krymper $\cos a$ mot 0, sa $-\ln|\cos a| \to +\infty$. Arean under $\tan x$ vaxer obegransat, precis som $-\ln(\text{nagon sak som gar mot 0})$.
+  </div>
+
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — ackumulerad area $\int_0^a \tan x\,dx$</div>
+      <svg id="viz-area" viewBox="0 0 560 280" fill="none">
+        <line x1="80" y1="220" x2="530" y2="220" stroke="#9CA3AF" stroke-width="1"/>
+        <line x1="80" y1="10" x2="80" y2="240" stroke="#9CA3AF" stroke-width="1"/>
+        <polygon points="530,218 530,222 536,220" fill="#9CA3AF"/>
+        <polygon points="78,10 82,10 80,4" fill="#9CA3AF"/>
+        <text x="80" y="256" font-size="11" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">0</text>
+        <text x="540" y="236" font-size="11" font-family="JetBrains Mono,monospace" fill="#6B7280">a</text>
+        <text x="50" y="15" font-size="11" font-family="JetBrains Mono,monospace" fill="#6B7280">area</text>
+        <text x="350" y="80" font-size="13" font-family="Inter,sans-serif" fill="#D97706" font-weight="600">-ln|cos a|</text>
+      </svg>
+      <script>
+      (function() {
+        var svg = document.getElementById('viz-area');
+        var ns = 'http://www.w3.org/2000/svg';
+        // a goes from 0 to ~1.4 (just below pi/2)
+        var xMin = -0.1, xMax = 1.57, yMin = -0.3, yMax = 4.5;
+        var padL = 80, padR = 30, padT = 10, padB = 40;
+        var vw = 560, vh = 280;
+        function mx(x) { return padL + (x - xMin) / (xMax - xMin) * (vw - padL - padR); }
+        function my(y) { return (vh - padB) - (y - yMin) / (yMax - yMin) * (vh - padT - padB); }
+
+        // The accumulated area function: F(a) = -ln|cos(a)|
+        var F = function(a) { return -Math.log(Math.abs(Math.cos(a))); };
+
+        // Fill under the curve
+        var steps = 120, a0 = 0, a1 = 1.47;
+        var fd = 'M' + mx(a0).toFixed(1) + ',' + my(0).toFixed(1);
+        for (var i = 0; i <= steps; i++) {
+          var a = a0 + i * (a1 - a0) / steps;
+          var y = F(a);
+          if (y > yMax) y = yMax;
+          fd += 'L' + mx(a).toFixed(1) + ',' + my(y).toFixed(1);
+        }
+        fd += 'L' + mx(a1).toFixed(1) + ',' + my(0).toFixed(1) + 'Z';
+        var fillPath = document.createElementNS(ns, 'path');
+        fillPath.setAttribute('d', fd);
+        fillPath.setAttribute('fill', 'rgba(217,119,6,0.12)');
+        fillPath.setAttribute('stroke', 'none');
+        svg.insertBefore(fillPath, svg.firstChild);
+
+        // Draw F(a) = -ln|cos a|
+        var d = '';
+        for (var i = 0; i <= steps; i++) {
+          var a = a0 + i * (a1 - a0) / steps;
+          var y = F(a);
+          if (y > yMax + 0.5) break;
+          d += (d === '' ? 'M' : 'L') + mx(a).toFixed(1) + ',' + my(y).toFixed(1);
+        }
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#D97706');
+        path.setAttribute('stroke-width', '2.5');
+        path.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(path);
+
+        // Dashed asymptote at a = pi/2
+        var piHalf = Math.PI / 2;
+        var asym = document.createElementNS(ns, 'line');
+        asym.setAttribute('x1', mx(piHalf).toFixed(1));
+        asym.setAttribute('y1', '10');
+        asym.setAttribute('x2', mx(piHalf).toFixed(1));
+        asym.setAttribute('y2', my(0).toFixed(1));
+        asym.setAttribute('stroke', '#EF4444');
+        asym.setAttribute('stroke-width', '1.5');
+        asym.setAttribute('stroke-dasharray', '6 4');
+        svg.appendChild(asym);
+
+        // Label pi/2
+        var lbl = document.createElementNS(ns, 'text');
+        lbl.setAttribute('x', mx(piHalf).toFixed(1));
+        lbl.setAttribute('y', (my(0) + 16).toFixed(1));
+        lbl.setAttribute('font-size', '11');
+        lbl.setAttribute('font-family', 'JetBrains Mono,monospace');
+        lbl.setAttribute('fill', '#EF4444');
+        lbl.setAttribute('text-anchor', 'middle');
+        lbl.textContent = 'π/2';
+        svg.appendChild(lbl);
+
+        // Tick marks at some a values
+        [0.5, 1.0].forEach(function(a) {
+          var tick = document.createElementNS(ns, 'line');
+          tick.setAttribute('x1', mx(a).toFixed(1));
+          tick.setAttribute('y1', (my(0) - 3).toFixed(1));
+          tick.setAttribute('x2', mx(a).toFixed(1));
+          tick.setAttribute('y2', (my(0) + 3).toFixed(1));
+          tick.setAttribute('stroke', '#6B7280');
+          tick.setAttribute('stroke-width', '1');
+          svg.appendChild(tick);
+        });
+      })();
+      </script>
+      <p class="visual-caption">
+        $\int_0^a \tan x\,dx = -\ln|\cos a|$ vaxer langsamt for sma $a$ men exploderear nar $a \to \pi/2$ (rod streckad asymptot), precis nar $\cos a \to 0$.
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- STEG FOR STEG                                                 -->
+  <!-- ============================================================ -->
+
+  <h2>Steg for steg</h2>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Skriv om $\tan x$</div>
+        <div class="step-hint">"Oversatt till sin och cos"</div>
+        <div class="math-line">$$\int \tan x\,dx = \int \frac{\sin x}{\cos x}\,dx$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Substitution $u = \cos x$</div>
+        <div class="step-hint">"Namnaren — och dess derivata star redan i taljaren"</div>
+        <div class="math-line">$$u = \cos x \implies du = -\sin x\,dx \implies \sin x\,dx = -du$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Byt alla $x$ mot $u$</div>
+        <div class="step-hint">"Integralen kollapsar till en standardform"</div>
+        <div class="math-line">$$\int \frac{\sin x}{\cos x}\,dx = \int \frac{-du}{u} = -\int \frac{du}{u}$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Integrera $1/u$</div>
+        <div class="step-hint">"Enda primitiven till $1/u$ ar $\ln|u|$"</div>
+        <div class="math-line">$$-\int \frac{du}{u} = -\ln|u| + C$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title">Atersubstituera $u = \cos x$</div>
+        <div class="step-hint">"Klart!"</div>
+        <div class="math-line">$$= -\ln|\cos x| + C = \ln|\sec x| + C$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card callout">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v5M9 13h0"/></svg>
+    <div>De tva formerna $-\ln|\cos x|$ och $\ln|\sec x|$ ar identiska, eftersom $\sec x = 1/\cos x$ och $\ln(1/a) = -\ln a$. Anvand den du foredrar.</div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FORMAL BEVIS                                                  -->
+  <!-- ============================================================ -->
+
+  <hr class="section-divider">
+
+  <h2>Formellt</h2>
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Resultat</div>
+      $\displaystyle\int \tan x\,dx = -\ln|\cos x| + C$
+    </div>
+    <div class="proof-body">
+      <p>Skriv $\tan x = \dfrac{\sin x}{\cos x}$ och satt $u = \cos x$, $du = -\sin x\,dx$:</p>
+      $$\int \frac{\sin x}{\cos x}\,dx = \int \frac{-du}{u} = -\ln|u| + C = -\ln|\cos x| + C$$
+      <p><b>Verifikation:</b> $\dfrac{d}{dx}\bigl(-\ln|\cos x|\bigr) = -\dfrac{1}{\cos x}\cdot(-\sin x) = \dfrac{\sin x}{\cos x} = \tan x$ <span class="answer">&#10003;</span></p>
+    </div>
+    <div class="qed">&#9632;</div>
+  </div>
+
+</div>
+</body>
+</html>

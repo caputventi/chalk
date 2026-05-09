@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analysens huvudsats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #FAFAF8;
+    color: #1E1E2E;
+    line-height: 1.7;
+    padding: 48px 24px 80px;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .proof-header { margin-bottom: 48px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #EF4444;
+    background: rgba(239,68,68,0.08);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+
+  /* ── Section labels ── */
+  h2 {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    margin-bottom: 16px;
+    margin-top: 48px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+    margin-bottom: 12px;
+  }
+
+  /* ── Intuition ── */
+  .intuition {
+    border-left: 3px solid #4F46E5;
+    font-size: 0.975rem;
+    color: #374151;
+  }
+
+  /* ── Proof steps ── */
+  .step-grid {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    background: #4F46E5;
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+    flex-shrink: 0; margin-top: 3px;
+  }
+
+  .step-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1E1E2E;
+    margin-bottom: 2px;
+  }
+
+  .step-hint {
+    font-size: 0.78rem;
+    color: #9CA3AF;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+
+  /* ── Visual blocks ── */
+  .visual-block {
+    background: #F9FAFB;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 14px;
+  }
+
+  .visual-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9CA3AF;
+    margin-bottom: 12px;
+  }
+
+  .visual-block svg { display: block; width: 100%; }
+
+  .visual-caption {
+    font-size: 0.82rem;
+    color: #6B7280;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* ── Callout ── */
+  .callout {
+    background: rgba(13,148,136,0.06);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.875rem;
+    color: #0f766e;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .callout svg { flex-shrink: 0; margin-top: 2px; }
+
+  /* ── Divider ── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #E5E7EB;
+    margin: 48px 0 0;
+  }
+
+  /* ── Formal proof ── */
+  .proof-box {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  .theorem-block {
+    background: rgba(79,70,229,0.04);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+    color: #374151;
+  }
+
+  .theorem-block .label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4F46E5;
+    margin-bottom: 8px;
+  }
+
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .proof-body .dm { margin: 20px 0; overflow-x: auto; }
+
+  .qed { text-align: right; font-size: 1.1rem; color: #9CA3AF; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ════ HEADER ════ -->
+  <div class="proof-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polygon points="6,1 7.5,4.5 11,5 8.5,7.5 9,11 6,9.5 3,11 3.5,7.5 1,5 4.5,4.5"/>
+      </svg>
+      Kan komma som tentafråga (4p)
+    </div>
+    <h1>Analysens huvudsats</h1>
+    <div class="meta">
+      <span>Avsnitt 3.4</span>
+      <span>MVE740 Matematik del D</span>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 1 — Area function grows at rate f(x) ════ -->
+  <h2>Intuition 1 — Area-funktionen växer med hastigheten $f(x)$</h2>
+  <div class="card intuition">
+    $F(x)$ mäter arean under grafen från $a$ till $x$. När $x$ växer med en liten förändring $dx$, växer arean med den tunna remsan av bredd $dx$ och höjd $\approx f(x)$. Därför $dF \approx f(x)\,dx$, vilket betyder att $F'(x) = f(x)$.
+  </div>
+
+  <!-- ════ VISUALIZATION 1: Area under curve with sliver ════ -->
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — arean växer med en smal remsa</div>
+      <svg viewBox="0 0 560 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Axes -->
+        <line x1="60" y1="260" x2="520" y2="260" stroke="#9CA3AF" stroke-width="1.2"/>
+        <line x1="60" y1="40"  x2="60"  y2="260" stroke="#9CA3AF" stroke-width="1.2"/>
+
+        <!-- Curve: f(x) = 0.5x + 1 (scale: x from 0 to 10, y from 1 to 6) -->
+        <!-- x: 60 to 520 (460 pixels for 0-10, so 46px per unit) -->
+        <!-- y: 260 to 40 (220 pixels for 1-6, so 44px per unit, inverted) -->
+        <path d="M 60,216 L 110,194 L 160,172 L 210,150 L 260,128 L 310,106 L 360,84 L 410,62 L 460,40 L 520,18"
+              stroke="#4F46E5" stroke-width="2.2" fill="none"/>
+
+        <!-- Label curve -->
+        <text x="480" y="35" font-size="13" font-family="JetBrains Mono,monospace" fill="#4F46E5" font-weight="600">f(x)</text>
+
+        <!-- Shaded area F(x): from a to x, under curve -->
+        <!-- a ≈ 0, x ≈ 6 -->
+        <path d="M 60,260 L 60,216 L 110,194 L 160,172 L 210,150 L 260,128 L 310,106 L 310,260 Z"
+              fill="#4F46E5" fill-opacity="0.15" stroke="none"/>
+
+        <!-- Sliver: from x to x+h (x ≈ 6, x+h ≈ 7) -->
+        <path d="M 310,260 L 310,106 L 360,84 L 360,260 Z"
+              fill="#D97706" fill-opacity="0.4" stroke="#D97706" stroke-width="1.5"/>
+
+        <!-- Dashed line at height f(x) to show sliver height -->
+        <line x1="305" y1="106" x2="365" y2="106" stroke="#D97706" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="370" y="110" font-size="11" font-family="Inter,sans-serif" fill="#D97706" font-weight="600">f(x)</text>
+
+        <!-- Axis labels -->
+        <text x="60" y="285" font-size="12" font-family="JetBrains Mono,monospace" fill="#9CA3AF" text-anchor="middle">a</text>
+        <text x="310" y="285" font-size="12" font-family="JetBrains Mono,monospace" fill="#9CA3AF" text-anchor="middle">x</text>
+        <text x="360" y="285" font-size="12" font-family="JetBrains Mono,monospace" fill="#D97706" text-anchor="middle">x+h</text>
+
+        <!-- Width indicator for sliver -->
+        <path d="M310,272 L310,278 L360,278 L360,272" stroke="#D97706" stroke-width="1.2" fill="none"/>
+        <text x="335" y="295" font-size="11" font-family="Inter,sans-serif" fill="#D97706" text-anchor="middle" font-weight="600">h</text>
+
+        <!-- Labels for areas -->
+        <text x="180" y="145" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5" font-weight="600">F(x)</text>
+        <text x="335" y="180" font-size="11" font-family="Inter,sans-serif" fill="#D97706" font-weight="600">F(x+h)−F(x)</text>
+      </svg>
+      <div class="visual-caption">
+        Den blå arean $F(x)$ växer från $a$ till $x$. Den gula remsan från $x$ till $x+h$ är ungefär en rektangel med bredd $h$ och höjd $f(x)$, så dess area är cirka $h \cdot f(x)$. Därför växer $F$ med denna hastighet: $\Delta F \approx f(x) \cdot h$.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 2 — Difference quotient as average value ════ -->
+  <h2>Intuition 2 — Differenskvoten blir genomsnittshöjd</h2>
+  <div class="card intuition">
+    Differenskvoten är $\frac{F(x+h)-F(x)}{h} = \frac{1}{h}\int_x^{x+h} f(t)\,dt$, vilket är <strong>medelvärdet</strong> av $f$ över intervallet $[x, x+h]$. När $h \to 0$ minskar intervallet till bara punkten $x$, och medelvärdet går mot $f(x)$ (på grund av kontinuitet).
+  </div>
+
+  <!-- ════ VISUALIZATION 2: Average value ════ -->
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — medelvärdet av f på intervallet [x, x+h]</div>
+      <svg viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Axes -->
+        <line x1="60" y1="240" x2="520" y2="240" stroke="#9CA3AF" stroke-width="1.2"/>
+        <line x1="60" y1="40"  x2="60"  y2="240" stroke="#9CA3AF" stroke-width="1.2"/>
+
+        <!-- Curve -->
+        <path d="M 60,196 L 110,182 L 160,166 L 210,148 L 260,128 L 310,108 L 360,86 L 410,68 L 460,54 L 510,46"
+              stroke="#4F46E5" stroke-width="2.2" fill="none"/>
+        <text x="480" y="38" font-size="13" font-family="JetBrains Mono,monospace" fill="#4F46E5" font-weight="600">f(x)</text>
+
+        <!-- Sliver area under curve -->
+        <path d="M 310,240 L 310,108 L 360,86 L 360,240 Z"
+              fill="#D97706" fill-opacity="0.2" stroke="none"/>
+
+        <!-- Rectangle with average height -->
+        <rect x="310" y="97" width="50" height="143" fill="#0D9488" fill-opacity="0.15" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+        <!-- Dashed line showing average height -->
+        <line x1="305" y1="97" x2="365" y2="97" stroke="#0D9488" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="370" y="101" font-size="11" font-family="Inter,sans-serif" fill="#0D9488" font-weight="600">avg f</text>
+
+        <!-- Points on x-axis -->
+        <text x="310" y="265" font-size="12" font-family="JetBrains Mono,monospace" fill="#9CA3AF" text-anchor="middle">x</text>
+        <text x="360" y="265" font-size="12" font-family="JetBrains Mono,monospace" fill="#9CA3AF" text-anchor="middle">x+h</text>
+
+        <!-- Connecting info: both areas equal -->
+        <g font-family="Inter,sans-serif" font-size="11" fill="#6B7280" text-anchor="middle">
+          <text x="335" y="170">Område under f</text>
+          <text x="335" y="185">=</text>
+          <text x="335" y="200">Rektangel med</text>
+          <text x="335" y="215">höjd = medel</text>
+        </g>
+      </svg>
+      <div class="visual-caption">
+        Arean under kurvan från $x$ till $x+h$ (orange) är lika stor som rektangeln med bredd $h$ och höjd = medelvärdet av $f$ på intervallet (grön streckad). Ju mindre $h$ är, desto närmare närmar sig medelvärdet värdet $f(x)$.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 3 — Integration and differentiation are inverses ════ -->
+  <h2>Intuition 3 — Integrering och derivering är inverser</h2>
+  <div class="card intuition">
+    Analysens huvudsats visar att $\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$ — att derivera en integral ger tillbaka den ursprungliga funktionen. Det är hjärtat i huvudsatsen: integrering och derivering är varandras motsatser. Du integrerar upp från $a$ till $x$, sedan deriverar du med avseende på $x$, och kommer tillbaka till $f$.
+  </div>
+
+  <!-- ════ BEVISSTEG ════ -->
+  <h2>Steg för steg</h2>
+
+  <!-- Step 1: Write difference quotient -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Skriv differenskvoten</div>
+        <div class="step-hint">"Definitionen av derivatan — två värden av F separerade med h"</div>
+        <div class="math-line">$$F'(x) = \lim_{h \to 0} \frac{F(x+h) - F(x)}{h}$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Use additivity of integrals -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Förenkla med additivitet av integralen</div>
+        <div class="step-hint">"$F(x+h) - F(x)$ är integralen över ett mindre intervall"</div>
+        <div class="math-line">$$F(x+h) - F(x) = \int_a^{x+h} f(t)\,dt - \int_a^x f(t)\,dt = \int_x^{x+h} f(t)\,dt$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Mean Value Theorem for Integrals -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Använd medelvärdessatsen för integraler</div>
+        <div class="step-hint">"Det finns en punkt $c$ mellan $x$ och $x+h$ där integralen blir en enkel produkt"</div>
+        <div class="math-line">Medelvärdessatsen säger: det finns $c \in [x, x+h]$ sådan att</div>
+        <div class="math-line">$$\int_x^{x+h} f(t)\,dt = f(c) \cdot h$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Divide by h -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Dividera med $h$</div>
+        <div class="step-hint">"Differenskvoten blir helt enkelt $f(c)$"</div>
+        <div class="math-line">$$\frac{F(x+h) - F(x)}{h} = \frac{f(c) \cdot h}{h} = f(c)$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5: Take limit as h → 0 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title">Låt $h \to 0$</div>
+        <div class="step-hint">"Punkten $c$ är bunden mellan $x$ och $x+h$, så när $h$ minskar går $c$ mot $x$"</div>
+        <div class="math-line">Eftersom $x \leq c \leq x+h$ och $h \to 0$ måste $c \to x$.</div>
+        <div class="math-line">Eftersom $f$ är kontinuerlig går $f(c) \to f(x)$.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 6: Conclusion -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">6</div>
+      <div>
+        <div class="step-title">Slutsats</div>
+        <div class="step-hint">"Vänd dig om till gränsdefinitionen — vi är klara"</div>
+        <div class="math-line">$$F'(x) = \lim_{h \to 0} f(c) = f(x)$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 0;">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="8" cy="8" r="7"/>
+      <line x1="8" y1="7" x2="8" y2="11"/>
+      <circle cx="8" cy="5" r="0.5" fill="currentColor"/>
+    </svg>
+    Medelvärdessatsen för integraler är nyckeln: den förvandlar integralen till något enkelt (en produkt) som vi kan hantera. Utan denna sats skulle vi behöva förstå $\int_x^{x+h} f(t)\,dt$ direkt, vilket är mycket svårare.
+  </div>
+
+  <!-- ════ FORMELLT BEVIS ════ -->
+  <hr class="section-divider">
+  <h2>Formellt bevis</h2>
+
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Sats (Analysens huvudsats) — Avsnitt 3.4</div>
+      Låt $f$ vara kontinuerlig på $[a,b]$ och definiera
+      $$F(x) = \int_a^x f(t)\,dt$$
+      för $x \in [a,b]$. Då är $F$ differentierbar på $(a,b)$ och
+      $$F'(x) = f(x).$$
+    </div>
+
+    <div class="proof-body">
+      <p><em>Bevis.</em> Låt $x \in (a,b)$. Vi ska visa att $\lim_{h \to 0} \frac{F(x+h) - F(x)}{h} = f(x)$.</p>
+
+      <p>Av definitionen av $F$ och additiviteten av integralen:</p>
+      <div class="dm">$$F(x+h) - F(x) = \int_a^{x+h} f(t)\,dt - \int_a^x f(t)\,dt = \int_x^{x+h} f(t)\,dt.$$</div>
+
+      <p>Enligt medelvärdessatsen för integraler finns det ett tal $c_h \in [x, x+h]$ (eller $[x+h, x]$ om $h < 0$) sådan att</p>
+      <div class="dm">$$\int_x^{x+h} f(t)\,dt = f(c_h) \cdot h.$$</div>
+
+      <p>Därför är differenskvoten</p>
+      <div class="dm">$$\frac{F(x+h) - F(x)}{h} = f(c_h).$$</div>
+
+      <p>Nu låter vi $h \to 0$. Eftersom $c_h$ ligger mellan $x$ och $x+h$ (och $h \to 0$) måste $c_h \to x$. Eftersom $f$ är kontinuerlig får vi</p>
+      <div class="dm">$$\lim_{h \to 0} \frac{F(x+h) - F(x)}{h} = \lim_{h \to 0} f(c_h) = f(x).$$</div>
+
+      <p>Således är $F'(x) = f(x)$.</p>
+      <div class="qed">$\square$</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

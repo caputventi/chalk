@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbete mot gravitation — Ö3.6 a, b</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  .ex-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #EF4444; background: rgba(239,68,68,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+  .problem { border-left: 3px solid #F59E0B; background: rgba(245,158,11,0.04); font-size: 0.95rem; color: #374151; }
+  .problem .prob-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; margin-bottom: 8px; }
+  .problem ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  .problem li { margin: 6px 0; }
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.82rem; color: #6B7280; margin-top: 10px; line-height: 1.5; }
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .theorem-block { background: rgba(79,70,229,0.04); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 0.95rem; color: #374151; }
+  .theorem-block .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; margin-bottom: 8px; }
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .part-label { font-weight: 600; color: #4F46E5; margin-top: 18px; margin-bottom: 6px; }
+  .answer { font-weight: 600; color: #0D9488; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ex-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="6,1 7.5,4.5 11,5 8.5,7.5 9,11 6,9.5 3,11 3.5,7.5 1,5 4.5,4.5"/></svg>
+      Tillämpad integral — 4p (10%)
+    </div>
+    <h1>Arbete mot gravitation</h1>
+    <div class="meta">
+      <span>Övning 3.6 a, b</span>
+      <span>MVE740 Matematik del D</span>
+      <span>Vecka 16</span>
+    </div>
+  </div>
+
+  <h2>Problem</h2>
+  <div class="card problem">
+    <div class="prob-label">Ö3.6 — En kropp lyfts från jordytan</div>
+    <p>En kropp med massan $m$ lyfts från jordytan till höjden $h$ ovanför ytan. Kraften som krävs för att övervinna gravitationen är $f(x) = mgR^2/x^2$, där $x$ är avståndet från jordens centrum och $R$ är jordens radie.</p>
+    <ul>
+      <li><b>a)</b> Beräkna arbetet $W(h)$ som krävs för att lyfta kroppen till höjden $h$.</li>
+      <li><b>b)</b> Bestäm $\lim\limits_{h\to\infty} W(h)$ och beräkna värdet för $m = 10^3$ kg, $g = 9{,}82$ m/s², $R = 6{,}37\cdot 10^6$ m.</li>
+    </ul>
+  </div>
+
+  <h2>Intuition</h2>
+  <div class="card intuition">
+    Arbetet att lyfta en kropp är integralen av kraften över sträckan. Kraften $f(x) = mgR^2/x^2$ avtar snabbt med avståndet från jordens centrum. Gränsvärdet då $h\to\infty$ är rymdflyktens energi: trots oändlig sträcka konvergerar integralen eftersom $1/x^2$ avtar tillräckligt fort.
+  </div>
+
+  <h2>Steg för steg</h2>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Primitiv av $mgR^2/x^2$</div>
+        <div class="step-hint">"Konstanter ut, $1/x^2$ har primitiv $-1/x$"</div>
+        <div class="math-line">$$\int \frac{mgR^2}{x^2}\,dx = -\frac{mgR^2}{x} + C$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">a) Insättning och förenkling</div>
+        <div class="step-hint">"Gemensam nämnare R(R+h) gör skillnaden ren"</div>
+        <div class="math-line">$$\int_R^{R+h}\frac{mgR^2}{x^2}\,dx = mgR^2\left(\frac{1}{R} - \frac{1}{R+h}\right) = mgR^2 \cdot \frac{h}{R(R+h)} = \frac{mgRh}{R+h}$$</div>
+        <div class="visual-block">
+          <div class="visual-label">Visualisering — kraft avtar med avstånd</div>
+          <svg id="curve-03" viewBox="0 0 560 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs/>
+            <path id="fillPath03" fill="rgba(79,70,229,0.12)" stroke="none"/>
+            <path id="curvePath03" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <line x1="60" y1="165" x2="525" y2="165" stroke="#9CA3AF" stroke-width="1.5"/>
+            <line x1="60" y1="20" x2="60" y2="170" stroke="#9CA3AF" stroke-width="1.5"/>
+            <polygon points="525,162 525,168 533,165" fill="#9CA3AF"/>
+            <polygon points="57,20 63,20 60,13" fill="#9CA3AF"/>
+            <line x1="120" y1="162" x2="120" y2="168" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="260" y1="162" x2="260" y2="168" stroke="#6B7280" stroke-width="1.5"/>
+            <text x="120" y="182" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">R</text>
+            <text x="260" y="182" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">R+h</text>
+            <text x="535" y="168" font-size="13" font-family="JetBrains Mono,monospace" fill="#9CA3AF">x</text>
+            <text x="50" y="16" font-size="13" font-family="JetBrains Mono,monospace" fill="#9CA3AF">f</text>
+            <line x1="120" y1="50" x2="260" y2="50" stroke="#0D9488" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="260" y1="50" x2="260" y2="165" stroke="#0D9488" stroke-width="1" stroke-dasharray="4,3"/>
+            <path d="M120,50 L260,50 L260,125 C225,118 180,100 155,85 C140,72 128,60 120,50 Z" fill="rgba(245,158,11,0.25)" stroke="none"/>
+            <text x="190" y="90" font-size="12" font-family="Inter,sans-serif" fill="#D97706" text-anchor="middle" font-weight="600">W(h)</text>
+            <text x="190" y="106" font-size="11" font-family="Inter,sans-serif" fill="#6B7280" text-anchor="middle">= arean mellan R och R+h</text>
+            <text x="100" y="45" font-size="12" font-family="JetBrains Mono,monospace" fill="#4F46E5" text-anchor="end">mg</text>
+            <text x="450" y="165" font-size="11" font-family="Inter,sans-serif" fill="#6B7280" text-anchor="middle" dy="20">f(x) = mgR²/x² avtar som 1/x²</text>
+          </svg>
+          <script>
+            var svg03 = document.getElementById('curve-03');
+            var viewBox = [0, 0, 560, 200];
+            var xMin = 0.4, xMax = 2.5;
+            var yMin = 0, yMax = 2.5;
+            var padL = 60, padR = 30, padT = 20, padB = 35;
+            var w = viewBox[2] - padL - padR;
+            var h = viewBox[3] - padT - padB;
+
+            function mx(x) { return padL + ((x - xMin) / (xMax - xMin)) * w; }
+            function my(y) { return (viewBox[3] - padB) - ((y - yMin) / (yMax - yMin)) * h; }
+
+            var f = function(x) { return 1 / (x * x); };
+            var pts = [];
+            for (var i = 0; i <= 100; i++) {
+              var x = xMin + (i / 100) * (xMax - xMin);
+              var y = f(x);
+              pts.push([mx(x), my(y)]);
+            }
+
+            var pathStr = pts.map(function(p, i) {
+              return (i === 0 ? 'M' : 'L') + p[0].toFixed(2) + ',' + p[1].toFixed(2);
+            }).join(' ');
+
+            var fillPathStr = 'M' + mx(0.4) + ',' + my(0) + 'L' + mx(0.4) + ',' + my(f(0.4)) + pathStr.replace(/^M[^L]*/, '') + 'L' + mx(2.5) + ',' + my(0) + 'Z';
+
+            document.getElementById('curvePath03').setAttribute('d', pathStr);
+            document.getElementById('fillPath03').setAttribute('d', fillPathStr);
+          </script>
+          <div class="visual-caption">
+            Arbetet är arean under kraftkurvan från $R$ till $R+h$. Kurvan faller brant nära jordytan (där gravitationen är som starkast) och planar ut längre bort.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">b) Gränsvärde då $h \to \infty$</div>
+        <div class="step-hint">"Dela täljare och nämnare med h för att se gränsen"</div>
+        <div class="math-line">$$\lim_{h\to\infty} \frac{mgRh}{R+h} = mgR \cdot \lim_{h\to\infty} \frac{1}{R/h + 1} = mgR$$</div>
+        <div class="math-line">$$W_\infty = mgR = 10^3 \cdot 9{,}82 \cdot 6{,}37\cdot 10^6 \approx 6{,}26\cdot 10^{10}\,\text{J}$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card callout">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v5M9 13h0"/></svg>
+    <div>Att gränsen är ändlig (trots oändlig sträcka) är det konceptuella nya här. Kopplar direkt till generaliserade integraler i kap 6. Integranden $1/x^2$ avtar tillräckligt snabbt, till skillnad från $1/x$.</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <h2>Lösning — som i boken</h2>
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Arbete mot en variabel kraft</div>
+      Om en kraft $f(x)$ verkar i rörelsens riktning, är arbetet från $a$ till $b$ lika med $\displaystyle\int_a^b f(x)\,dx$.
+    </div>
+    <div class="proof-body">
+      <div class="part-label">a)</div>
+      <p>Primitiv till $\dfrac{mgR^2}{x^2}$ är $-\dfrac{mgR^2}{x}$. Insättning:</p>
+      $$\int_R^{R+h}\frac{mgR^2}{x^2}\,dx = \left[-\frac{mgR^2}{x}\right]_R^{R+h} = mgR^2\left(\frac{1}{R} - \frac{1}{R+h}\right) = \frac{mgRh}{R+h}$$
+      <p><span class="answer">Svar:</span> $W(h) = \dfrac{mgRh}{R+h}$.</p>
+
+      <div class="part-label">b)</div>
+      $$\lim_{h\to\infty}\frac{mgRh}{R+h} = mgR$$
+      <p>Med $m = 10^3$ kg, $g = 9{,}82$ m/s², $R = 6{,}37\cdot 10^6$ m:</p>
+      $$W_\infty = 10^3 \cdot 9{,}82 \cdot 6{,}37\cdot 10^6 \approx 6{,}26\cdot 10^{10}\,\text{J}$$
+      <p><span class="answer">Svar:</span> $W_\infty \approx 6{,}26\cdot 10^{10}$ J.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

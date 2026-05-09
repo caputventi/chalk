@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area mellan kurvor — Ö4.9 a, b</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  .ex-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; background: rgba(79,70,229,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+  .problem { border-left: 3px solid #F59E0B; background: rgba(245,158,11,0.04); font-size: 0.95rem; color: #374151; }
+  .problem .prob-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; margin-bottom: 8px; }
+  .problem ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  .problem li { margin: 6px 0; }
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.82rem; color: #6B7280; margin-top: 10px; line-height: 1.5; }
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .theorem-block { background: rgba(79,70,229,0.04); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 0.95rem; color: #374151; }
+  .theorem-block .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; margin-bottom: 8px; }
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .part-label { font-weight: 600; color: #4F46E5; margin-top: 18px; margin-bottom: 6px; }
+  .answer { font-weight: 600; color: #0D9488; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ex-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="4"/></svg>
+      Area mellan kurvor — grundtyp
+    </div>
+    <h1>Area mellan parabel och linje</h1>
+    <div class="meta">
+      <span>Övning 4.9 a, b</span>
+      <span>MVE740 Matematik del D</span>
+      <span>Vecka 16</span>
+    </div>
+  </div>
+
+  <h2>Problem</h2>
+  <div class="card problem">
+    <div class="prob-label">Ö4.9 — Beräkna arean av de ändliga områden som begränsas av parabeln $y = x^2$ och kurvorna</div>
+    <ul>
+      <li><b>a)</b> $y = 4$</li>
+      <li><b>b)</b> $y = |x|$</li>
+    </ul>
+  </div>
+
+  <h2>Intuition</h2>
+  <div class="card intuition">
+    Standardrecept i tre steg: <b>(1)</b> hitta skärningspunkter, <b>(2)</b> avgör vilken kurva som är "över", <b>(3)</b> integrera (övre minus undre) över intervallet. Båda områdena här är symmetriska kring y-axeln, så halva integralen och multiplikation med 2 sparar tid.
+  </div>
+
+  <h2>Steg för steg</h2>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">a) Skärning $x^2 = 4$ ger $x = \pm 2$</div>
+        <div class="step-hint">"Linjen $y = 4$ ligger ovanför parabeln på $[-2, 2]$"</div>
+        <div class="math-line">$$A = \int_{-2}^{2}(4 - x^2)\,dx = 2\int_0^2 (4 - x^2)\,dx$$</div>
+        <div class="math-line">$$= 2\left[4x - \frac{x^3}{3}\right]_0^2 = 2\left(8 - \frac{8}{3}\right) = \frac{32}{3}$$</div>
+        <div class="visual-block">
+          <div class="visual-label">Visualisering — område mellan $y = 4$ och $y = x^2$</div>
+          <svg id="viz-49a" viewBox="0 0 560 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Static scaffolding: axes, ticks, labels -->
+            <line x1="60" y1="200" x2="525" y2="200" stroke="#9CA3AF" stroke-width="1.5"/>
+            <line x1="290" y1="15" x2="290" y2="215" stroke="#9CA3AF" stroke-width="1.5"/>
+            <polygon points="525,197 525,203 533,200" fill="#9CA3AF"/>
+            <polygon points="287,15 293,15 290,8" fill="#9CA3AF"/>
+            <line x1="170" y1="197" x2="170" y2="203" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="410" y1="197" x2="410" y2="203" stroke="#6B7280" stroke-width="1.5"/>
+            <text x="170" y="218" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">-2</text>
+            <text x="290" y="218" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">0</text>
+            <text x="410" y="218" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">2</text>
+            <text x="430" y="55" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5">y = 4</text>
+            <text x="425" y="155" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5">y = x²</text>
+            <text x="290" y="110" font-size="13" font-family="Inter,sans-serif" fill="#4F46E5" text-anchor="middle" font-weight="600">A = 32/3</text>
+            <!-- Curves and fill generated by JS below -->
+          </svg>
+          <script>
+          (function() {
+            var svg = document.getElementById('viz-49a');
+            var ns = 'http://www.w3.org/2000/svg';
+            var xMin = -3, xMax = 3, yMin = -0.5, yMax = 5;
+            var padL = 60, padR = 35, padT = 15, padB = 40;
+            var vw = 560, vh = 240;
+            function mx(x) { return padL + (x - xMin) / (xMax - xMin) * (vw - padL - padR); }
+            function my(y) { return (vh - padB) - (y - yMin) / (yMax - yMin) * (vh - padT - padB); }
+
+            // Curve definitions (source of truth)
+            var parabola = function(x) { return x * x; };
+            var line4 = function(x) { return 4; };
+
+            // Fill between y=4 (top) and y=x² (bottom), x in [-2, 2]
+            var steps = 80, x0 = -2, x1 = 2;
+            var d = 'M' + mx(x0).toFixed(1) + ',' + my(line4(x0)).toFixed(1);
+            for (var i = 1; i <= steps; i++) {
+              var x = x0 + i * (x1 - x0) / steps;
+              d += 'L' + mx(x).toFixed(1) + ',' + my(line4(x)).toFixed(1);
+            }
+            for (var i = steps; i >= 0; i--) {
+              var x = x0 + i * (x1 - x0) / steps;
+              d += 'L' + mx(x).toFixed(1) + ',' + my(parabola(x)).toFixed(1);
+            }
+            d += 'Z';
+            var fill = document.createElementNS(ns, 'path');
+            fill.setAttribute('d', d);
+            fill.setAttribute('fill', 'rgba(79,70,229,0.15)');
+            fill.setAttribute('stroke', 'none');
+            svg.insertBefore(fill, svg.firstChild);
+
+            // Draw y = 4 line
+            var lineEl = document.createElementNS(ns, 'line');
+            lineEl.setAttribute('x1', mx(-2.8).toFixed(1));
+            lineEl.setAttribute('y1', my(4).toFixed(1));
+            lineEl.setAttribute('x2', mx(2.8).toFixed(1));
+            lineEl.setAttribute('y2', my(4).toFixed(1));
+            lineEl.setAttribute('stroke', '#4F46E5');
+            lineEl.setAttribute('stroke-width', '2.5');
+            lineEl.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(lineEl);
+
+            // Draw y = x² curve
+            var cd = '';
+            for (var i = 0; i <= 100; i++) {
+              var x = -2.8 + i * 5.6 / 100;
+              var y = parabola(x);
+              if (y > yMax) continue;
+              cd += (cd === '' ? 'M' : 'L') + mx(x).toFixed(1) + ',' + my(y).toFixed(1);
+            }
+            var curve = document.createElementNS(ns, 'path');
+            curve.setAttribute('d', cd);
+            curve.setAttribute('fill', 'none');
+            curve.setAttribute('stroke', '#4F46E5');
+            curve.setAttribute('stroke-width', '2.5');
+            curve.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(curve);
+
+            // Tick mark at y=4
+            var tick = document.createElementNS(ns, 'line');
+            tick.setAttribute('x1', (mx(0) - 3).toFixed(1));
+            tick.setAttribute('y1', my(4).toFixed(1));
+            tick.setAttribute('x2', (mx(0) + 3).toFixed(1));
+            tick.setAttribute('y2', my(4).toFixed(1));
+            tick.setAttribute('stroke', '#6B7280');
+            tick.setAttribute('stroke-width', '1.5');
+            svg.appendChild(tick);
+            var lbl = document.createElementNS(ns, 'text');
+            lbl.setAttribute('x', (mx(0) - 10).toFixed(1));
+            lbl.setAttribute('y', (my(4) + 4).toFixed(1));
+            lbl.setAttribute('font-size', '13');
+            lbl.setAttribute('font-family', 'JetBrains Mono,monospace');
+            lbl.setAttribute('fill', '#6B7280');
+            lbl.setAttribute('text-anchor', 'end');
+            lbl.textContent = '4';
+            svg.appendChild(lbl);
+          })();
+          </script>
+          <div class="visual-caption">
+            Området mellan parabeln $y = x^2$ och linjen $y = 4$, mellan skärningspunkterna $x = \pm 2$.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">b) Skärning $x^2 = |x|$ ger $x = 0, \pm 1$</div>
+        <div class="step-hint">"$|x|$ ligger ovanför $x^2$ på $(-1, 1)$ utom i ändarna"</div>
+        <div class="math-line">$$A = \int_{-1}^{1}(|x| - x^2)\,dx = 2\int_0^1 (x - x^2)\,dx$$</div>
+        <div class="math-line">$$= 2\left[\frac{x^2}{2} - \frac{x^3}{3}\right]_0^1 = 2 \cdot \frac{1}{6} = \frac{1}{3}$$</div>
+        <div class="visual-block">
+          <div class="visual-label">Visualisering — område mellan $y = |x|$ och $y = x^2$</div>
+          <svg id="viz-49b" viewBox="0 0 560 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Static scaffolding: axes, ticks, labels -->
+            <line x1="60" y1="200" x2="525" y2="200" stroke="#9CA3AF" stroke-width="1.5"/>
+            <line x1="290" y1="15" x2="290" y2="215" stroke="#9CA3AF" stroke-width="1.5"/>
+            <polygon points="525,197 525,203 533,200" fill="#9CA3AF"/>
+            <polygon points="287,15 293,15 290,8" fill="#9CA3AF"/>
+            <line x1="170" y1="197" x2="170" y2="203" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="410" y1="197" x2="410" y2="203" stroke="#6B7280" stroke-width="1.5"/>
+            <text x="170" y="218" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">-1</text>
+            <text x="290" y="218" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">0</text>
+            <text x="410" y="218" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">1</text>
+            <text x="435" y="82" font-size="12" font-family="Inter,sans-serif" fill="#D97706">y = |x|</text>
+            <text x="435" y="110" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5">y = x²</text>
+            <text x="220" y="155" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5" font-weight="600">A = 1/3</text>
+            <!-- Curves and fill generated by JS below -->
+          </svg>
+          <script>
+          (function() {
+            var svg = document.getElementById('viz-49b');
+            var ns = 'http://www.w3.org/2000/svg';
+            var xMin = -1.6, xMax = 1.6, yMin = -0.15, yMax = 1.6;
+            var padL = 60, padR = 35, padT = 15, padB = 40;
+            var vw = 560, vh = 240;
+            function mx(x) { return padL + (x - xMin) / (xMax - xMin) * (vw - padL - padR); }
+            function my(y) { return (vh - padB) - (y - yMin) / (yMax - yMin) * (vh - padT - padB); }
+
+            // Curve definitions (source of truth)
+            var parabola = function(x) { return x * x; };
+            var absX = function(x) { return Math.abs(x); };
+
+            // Fill between y=|x| (top) and y=x² (bottom), x in [-1, 1]
+            var steps = 80, x0 = -1, x1 = 1;
+            var d = 'M' + mx(x0).toFixed(1) + ',' + my(absX(x0)).toFixed(1);
+            for (var i = 1; i <= steps; i++) {
+              var x = x0 + i * (x1 - x0) / steps;
+              d += 'L' + mx(x).toFixed(1) + ',' + my(absX(x)).toFixed(1);
+            }
+            for (var i = steps; i >= 0; i--) {
+              var x = x0 + i * (x1 - x0) / steps;
+              d += 'L' + mx(x).toFixed(1) + ',' + my(parabola(x)).toFixed(1);
+            }
+            d += 'Z';
+            var fill = document.createElementNS(ns, 'path');
+            fill.setAttribute('d', d);
+            fill.setAttribute('fill', 'rgba(79,70,229,0.15)');
+            fill.setAttribute('stroke', 'none');
+            svg.insertBefore(fill, svg.firstChild);
+
+            // Draw y = |x|
+            var ad = '';
+            for (var i = 0; i <= 100; i++) {
+              var x = -1.5 + i * 3.0 / 100;
+              ad += (i === 0 ? 'M' : 'L') + mx(x).toFixed(1) + ',' + my(absX(x)).toFixed(1);
+            }
+            var absPath = document.createElementNS(ns, 'path');
+            absPath.setAttribute('d', ad);
+            absPath.setAttribute('fill', 'none');
+            absPath.setAttribute('stroke', '#D97706');
+            absPath.setAttribute('stroke-width', '2.5');
+            absPath.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(absPath);
+
+            // Draw y = x²
+            var cd = '';
+            for (var i = 0; i <= 100; i++) {
+              var x = -1.5 + i * 3.0 / 100;
+              var y = parabola(x);
+              if (y > yMax) continue;
+              cd += (cd === '' ? 'M' : 'L') + mx(x).toFixed(1) + ',' + my(y).toFixed(1);
+            }
+            var curve = document.createElementNS(ns, 'path');
+            curve.setAttribute('d', cd);
+            curve.setAttribute('fill', 'none');
+            curve.setAttribute('stroke', '#4F46E5');
+            curve.setAttribute('stroke-width', '2.5');
+            curve.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(curve);
+          })();
+          </script>
+          <div class="visual-caption">
+            Två tunna "linser" mellan parabeln och V-formen, en vänster och en höger om y-axeln. Total area $1/3$.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card callout">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v5M9 13h0"/></svg>
+    <div>Vanligaste felet på b) är att gissa skärningen som $\pm 2$ (samma som a). Lös $x^2 = |x|$ ordentligt: faktorisera till $|x|(|x| - 1) = 0$, alltså $x = 0$ eller $|x| = 1$. På a): kontrollera att linjen ligger ovanför parabeln innan integration — annars blir tecknet fel.</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <h2>Lösning — som i boken</h2>
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Area mellan två kurvor</div>
+      Om $f(x) \ge g(x)$ på $[a, b]$ är arean mellan kurvorna $y = f(x)$ och $y = g(x)$ lika med $\displaystyle\int_a^b \bigl(f(x) - g(x)\bigr)\,dx$.
+    </div>
+    <div class="proof-body">
+      <div class="part-label">a)</div>
+      <p>Skärning: $x^2 = 4 \Leftrightarrow x = \pm 2$. På $[-2, 2]$ är $4 \ge x^2$.</p>
+      $$A = \int_{-2}^{2}(4 - x^2)\,dx = \left[4x - \frac{x^3}{3}\right]_{-2}^{2} = \frac{16}{3} - \left(-\frac{16}{3}\right) = \frac{32}{3}$$
+      <p><span class="answer">Svar:</span> $\dfrac{32}{3}$ ae.</p>
+
+      <div class="part-label">b)</div>
+      <p>Skärning: $x^2 = |x| \Leftrightarrow |x|(|x| - 1) = 0 \Leftrightarrow x \in \{0, \pm 1\}$. På $[-1, 1]$ är $|x| \ge x^2$.</p>
+      $$A = \int_{-1}^{1}(|x| - x^2)\,dx = 2\int_0^1 (x - x^2)\,dx = 2\left[\frac{x^2}{2} - \frac{x^3}{3}\right]_0^1 = \frac{1}{3}$$
+      <p><span class="answer">Svar:</span> $\dfrac{1}{3}$ ae.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

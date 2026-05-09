@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area under rationell kurva — Ö6.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  .ex-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; background: rgba(245,158,11,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+  .problem { border-left: 3px solid #F59E0B; background: rgba(245,158,11,0.04); font-size: 0.95rem; color: #374151; }
+  .problem .prob-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; margin-bottom: 8px; }
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .answer { font-weight: 600; color: #0D9488; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ex-header">
+    <div class="badge">Area + partialbråk</div>
+    <h1>Area under $y = \frac{2x+1}{x^5+x^4}$</h1>
+    <div class="meta"><span>Övning 6.3</span><span>MVE740</span><span>Vecka 17 (rec)</span></div>
+  </div>
+
+  <h2>Problem</h2>
+  <div class="card problem">
+    Beräkna arean av det område som begränsas av kurvan $y = \dfrac{2x+1}{x^5+x^4}$, den vertikala linjen $x = 1$ och positiva x-axeln.
+  </div>
+
+  <h2>Intuition</h2>
+  <div class="card intuition">
+    Området går från $x = 1$ ut mot oändligheten, så arean är $\int_1^\infty y\,dx$. Nämnaren $x^5 + x^4 = x^4(x+1)$ kräver en partialbråksansats med fyra potenser av $1/x$.
+  </div>
+
+  <h2>Steg för steg</h2>
+  <div class="card">
+    <div class="step-grid"><div class="step-num">1</div><div>
+      <div class="step-title">Faktorisera och sätt upp ansatsen</div>
+      <div class="math-line">$x^5+x^4 = x^4(x+1)$. Ansats:</div>
+      <div class="math-line">$\dfrac{2x+1}{x^4(x+1)} = \dfrac{A}{x} + \dfrac{B}{x^2} + \dfrac{C}{x^3} + \dfrac{D}{x^4} + \dfrac{E}{x+1}$</div>
+    </div></div>
+  </div>
+  <div class="card">
+    <div class="step-grid"><div class="step-num">2</div><div>
+      <div class="step-title">Lös koefficienterna</div>
+      <div class="math-line">Jämför $2x+1 = Ax^3(x+1) + Bx^2(x+1) + Cx(x+1) + D(x+1) + Ex^4$.</div>
+      <div class="math-line">Från lägsta till högsta potens: $D = 1$, $C = 1$, $B = -1$, $A = 1$, $E = -1$.</div>
+    </div></div>
+  </div>
+  <div class="card">
+    <div class="step-grid"><div class="step-num">3</div><div>
+      <div class="step-title">Primitiv (slå ihop ln)</div>
+      <div class="math-line">$$\ln\frac{x}{x+1} + \frac{1}{x} - \frac{1}{2x^2} - \frac{1}{3x^3}$$</div>
+    </div></div>
+  </div>
+  <div class="card">
+    <div class="step-grid"><div class="step-num">4</div><div>
+      <div class="step-title">Gränsvärde</div>
+      <div class="math-line">Vid $x=\infty$: $0$. &nbsp; Vid $x=1$: $-\ln 2 + 1 - \tfrac{1}{2} - \tfrac{1}{3} = -\ln 2 + \tfrac{1}{6}$.</div>
+      <div class="math-line">Differens: $0 - (-\ln 2 + \tfrac{1}{6}) = \ln 2 - \tfrac{1}{6} = -\tfrac{1}{6} + \ln 2$.</div>
+    </div></div>
+  </div>
+
+  <div class="card callout">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v5M9 13h0"/></svg>
+    <div><b>Sanity check:</b> $\ln 2 \approx 0{,}693$, så arean $\approx 0{,}527$. Integranden vid $x = 1$ är $3/2$, och kurvan avtar snabbt (som $1/x^3$ för stora $x$). En area under $0{,}75$ är rimligt.</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <h2>Lösning — som i boken</h2>
+  <div class="proof-box">
+    $$A = -\tfrac{1}{6} + \ln 2 \;\text{ae}$$
+    <p><span class="answer">Svar:</span> $-1/6 + \ln 2$ ae.</p>
+  </div>
+
+</div>
+</body>
+</html>

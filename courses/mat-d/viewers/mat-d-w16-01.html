@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestämda integraler av polynom — Ö3.4 c, d, e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  .ex-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; background: rgba(79,70,229,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+  .problem { border-left: 3px solid #F59E0B; background: rgba(245,158,11,0.04); font-size: 0.95rem; color: #374151; }
+  .problem .prob-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; margin-bottom: 8px; }
+  .problem ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  .problem li { margin: 6px 0; }
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.82rem; color: #6B7280; margin-top: 10px; line-height: 1.5; }
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .theorem-block { background: rgba(79,70,229,0.04); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 0.95rem; color: #374151; }
+  .theorem-block .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; margin-bottom: 8px; }
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .part-label { font-weight: 600; color: #4F46E5; margin-top: 18px; margin-bottom: 6px; }
+  .answer { font-weight: 600; color: #0D9488; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ex-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="4"/></svg>
+      Grundtyp, varje tenta
+    </div>
+    <h1>Bestämda integraler av polynom</h1>
+    <div class="meta">
+      <span>Övning 3.4 c, d, e</span>
+      <span>MVE740 Matematik del D</span>
+      <span>Vecka 16</span>
+    </div>
+  </div>
+
+  <h2>Problem</h2>
+  <div class="card problem">
+    <div class="prob-label">Ö3.4 — Beräkna</div>
+    <ul>
+      <li><b>c)</b> $\displaystyle\int_{-2}^{2} x\,dx$</li>
+      <li><b>d)</b> $\displaystyle\int_{2}^{0} x\,dx$</li>
+      <li><b>e)</b> $\displaystyle\int_{-3}^{6} (2x^2 - 4x - 3)\,dx$</li>
+    </ul>
+  </div>
+
+  <h2>Intuition</h2>
+  <div class="card intuition">
+    Tre påminnelser förpackade i en uppgift: <b>c)</b> symmetri kring origo plus udda integrand ger 0 direkt, <b>d)</b> omvänd riktning byter tecken, <b>e)</b> linjäritet gör polynomet till tre oberoende termer. På tentan handlar det om att se dessa mönster snabbt.
+  </div>
+
+  <h2>Steg för steg</h2>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">c) Symmetri + udda integrand = 0</div>
+        <div class="step-hint">"Ett symmetriskt intervall kring 0 och en udda funktion — stoppa och svara 0"</div>
+        <div class="math-line">$$\int_{-2}^{2} x\,dx = \left[\frac{x^2}{2}\right]_{-2}^{2} = \frac{4}{2} - \frac{4}{2} = 0$$</div>
+        <div class="visual-block">
+          <div class="visual-label">Visualisering — positiv area = negativ area</div>
+          <svg viewBox="0 0 560 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M150,100 L290,100 L290,40 Z" fill="rgba(79,70,229,0.12)" stroke="none"/>
+            <path d="M150,100 L290,100 L150,160 Z" fill="rgba(245,158,11,0.25)" stroke="none"/>
+            <line x1="60" y1="100" x2="290" y2="40" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+            <line x1="60" y1="100" x2="525" y2="100" stroke="#9CA3AF" stroke-width="1.5"/>
+            <line x1="290" y1="20" x2="290" y2="170" stroke="#9CA3AF" stroke-width="1.5"/>
+            <polygon points="525,97 525,103 533,100" fill="#9CA3AF"/>
+            <line x1="150" y1="97" x2="150" y2="103" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="290" y1="97" x2="290" y2="103" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="60" y1="97" x2="60" y2="103" stroke="#6B7280" stroke-width="1.5"/>
+            <text x="150" y="118" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">-2</text>
+            <text x="290" y="118" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">0</text>
+            <text x="60" y="118" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="end">2</text>
+            <path d="M290,100 L430,40" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+            <text x="430" y="38" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5">y = x</text>
+            <text x="225" y="75" font-size="11" font-family="Inter,sans-serif" fill="#4F46E5" text-anchor="middle">+ area</text>
+            <text x="225" y="135" font-size="11" font-family="Inter,sans-serif" fill="#D97706" text-anchor="middle">− area</text>
+          </svg>
+          <div class="visual-caption">
+            Arean till vänster om origo räknas med negativt tecken. Den exakt kompenserar arean till höger, så totalen blir 0.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">d) Omvänd riktning byter tecken</div>
+        <div class="step-hint">"Övre gräns mindre än undre → $\int_b^a = -\int_a^b$"</div>
+        <div class="math-line">$$\int_{2}^{0} x\,dx = \left[\frac{x^2}{2}\right]_{2}^{0} = 0 - 2 = -2$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">e) Polynom term för term</div>
+        <div class="step-hint">"Linjäritet: integrera varje term separat"</div>
+        <div class="math-line">$$F(x) = \frac{2x^3}{3} - 2x^2 - 3x$$</div>
+        <div class="math-line">$$F(6) = 144 - 72 - 18 = 54$$</div>
+        <div class="math-line">$$F(-3) = -18 - 18 + 9 = -27$$</div>
+        <div class="math-line">$$\int_{-3}^{6}(2x^2 - 4x - 3)\,dx = 54 - (-27) = 81$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card callout">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v5M9 13h0"/></svg>
+    <div>Vanligaste felet på e): teckenfel i $F(-3)$. Var extra noga med $-2\cdot 9 = -18$ (inte $+18$) och $-3\cdot(-3) = +9$. På c): lär igen att se symmetri innan du räknar — sparar halva tiden på tentan.</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <h2>Lösning — som i boken</h2>
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Insättningsformeln</div>
+      Om $F$ är en primitiv till $f$ på $[a, b]$, så gäller $\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$.
+    </div>
+    <div class="proof-body">
+      <div class="part-label">c)</div>
+      $$\int_{-2}^{2} x\,dx = \left[\frac{x^2}{2}\right]_{-2}^{2} = 2 - 2 = 0$$
+      <p><span class="answer">Svar:</span> $0$.</p>
+
+      <div class="part-label">d)</div>
+      $$\int_{2}^{0} x\,dx = \left[\frac{x^2}{2}\right]_{2}^{0} = 0 - 2 = -2$$
+      <p><span class="answer">Svar:</span> $-2$.</p>
+
+      <div class="part-label">e)</div>
+      <p>Primitiv: $F(x) = \dfrac{2x^3}{3} - 2x^2 - 3x$.</p>
+      $$\int_{-3}^{6}(2x^2 - 4x - 3)\,dx = F(6) - F(-3) = 54 - (-27) = 81$$
+      <p><span class="answer">Svar:</span> $81$.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

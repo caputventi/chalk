@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestämda integraler — Ö3.4 a, b, f, g, h</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  .ex-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; background: rgba(79,70,229,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+  .problem { border-left: 3px solid #F59E0B; background: rgba(245,158,11,0.04); font-size: 0.95rem; color: #374151; }
+  .problem .prob-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; margin-bottom: 8px; }
+  .problem ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  .problem li { margin: 6px 0; }
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.82rem; color: #6B7280; margin-top: 10px; line-height: 1.5; }
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .theorem-block { background: rgba(79,70,229,0.04); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 0.95rem; color: #374151; }
+  .theorem-block .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; margin-bottom: 8px; }
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .part-label { font-weight: 600; color: #4F46E5; margin-top: 18px; margin-bottom: 6px; }
+  .answer { font-weight: 600; color: #0D9488; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ex-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="4"/></svg>
+      Resterande från övning 3.4
+    </div>
+    <h1>Bestämda integraler — fler tekniker</h1>
+    <div class="meta">
+      <span>Övning 3.4 a, b, f, g, h</span>
+      <span>MVE740 Matematik del D</span>
+      <span>Vecka 16</span>
+    </div>
+  </div>
+
+  <h2>Problem</h2>
+  <div class="card problem">
+    <div class="prob-label">Ö3.4 — Beräkna</div>
+    <ul>
+      <li><b>a)</b> $\displaystyle\int_0^2 x\,dx$</li>
+      <li><b>b)</b> $\displaystyle\int_{-2}^0 x\,dx$</li>
+      <li><b>f)</b> $\displaystyle\int_0^1 \frac{x}{x^2+1}\,dx$</li>
+      <li><b>g)</b> $\displaystyle\int_{-1}^1 \frac{x^3}{x^4+1}\,dx$</li>
+      <li><b>h)</b> $\displaystyle\int_0^{2\pi} |\sin x|\,dx$</li>
+    </ul>
+  </div>
+
+  <h2>Intuition</h2>
+  <div class="card intuition">
+    En blandad samling: <b>a, b</b> drillar tecken och insättningsformeln, <b>f</b> introducerar substitution (kvot där täljaren är derivatan av nämnaren ger logaritm), <b>g</b> repeterar symmetri-tricket från c, och <b>h</b> visar standardgreppet för absolutbelopp i integrand: dela intervallet där tecknet skiftar.
+  </div>
+
+  <h2>Steg för steg</h2>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">a) och b) — direkt insättning</div>
+        <div class="step-hint">"Primitiv $x^2/2$, sätt in gränser"</div>
+        <div class="math-line">$$\int_0^2 x\,dx = \left[\frac{x^2}{2}\right]_0^2 = 2$$</div>
+        <div class="math-line">$$\int_{-2}^0 x\,dx = \left[\frac{x^2}{2}\right]_{-2}^0 = 0 - 2 = -2$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">f) Substitution $u = x^2 + 1$</div>
+        <div class="step-hint">"Kvot där täljaren = (1/2) · derivata av nämnare → logaritm"</div>
+        <div class="math-line">$$u = x^2 + 1,\quad du = 2x\,dx,\quad x\,dx = \tfrac{1}{2}\,du$$</div>
+        <div class="math-line">$$\int_0^1 \frac{x}{x^2+1}\,dx = \frac{1}{2}\int_1^2 \frac{du}{u} = \frac{1}{2}\bigl[\ln u\bigr]_1^2 = \tfrac{1}{2}\ln 2$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">g) Udda integrand på symmetriskt intervall</div>
+        <div class="step-hint">"Udda / jämn = udda. Integral över ±a = 0"</div>
+        <div class="math-line">$$\frac{x^3}{x^4 + 1}\;\text{är udda}\;\Rightarrow\;\int_{-1}^1 \frac{x^3}{x^4+1}\,dx = 0$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">h) Dela intervallet där $\sin x$ skiftar tecken</div>
+        <div class="step-hint">"$|\sin x|$ har period $\pi$ — inte $2\pi$"</div>
+        <div class="math-line">$$\int_0^{2\pi} |\sin x|\,dx = \int_0^\pi \sin x\,dx + \int_\pi^{2\pi}(-\sin x)\,dx = 2\int_0^\pi \sin x\,dx$$</div>
+        <div class="math-line">$$= 2\bigl[-\cos x\bigr]_0^\pi = 2(1 + 1) = 4$$</div>
+        <div class="visual-block">
+          <div class="visual-label">Visualisering — |sin x| har två lika kullar</div>
+          <svg id="curve-04" viewBox="0 0 560 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs/>
+            <path id="fillPath04" fill="rgba(79,70,229,0.12)" stroke="none"/>
+            <path id="curvePath04" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <line x1="60" y1="150" x2="525" y2="150" stroke="#9CA3AF" stroke-width="1.5"/>
+            <line x1="60" y1="30" x2="60" y2="170" stroke="#9CA3AF" stroke-width="1.5"/>
+            <polygon points="525,147 525,153 533,150" fill="#9CA3AF"/>
+            <polygon points="57,30 63,30 60,23" fill="#9CA3AF"/>
+            <line x1="60" y1="147" x2="60" y2="153" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="290" y1="147" x2="290" y2="153" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="520" y1="147" x2="520" y2="153" stroke="#6B7280" stroke-width="1.5"/>
+            <text x="60" y="168" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">0</text>
+            <text x="290" y="168" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">π</text>
+            <text x="520" y="168" font-size="13" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">2π</text>
+            <text x="175" y="80" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5" text-anchor="middle" font-weight="600">area = 2</text>
+            <text x="405" y="80" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5" text-anchor="middle" font-weight="600">area = 2</text>
+            <text x="500" y="50" font-size="12" font-family="Inter,sans-serif" fill="#4F46E5">y = |sin x|</text>
+          </svg>
+          <script>
+            var svg04 = document.getElementById('curve-04');
+            var viewBox = [0, 0, 560, 200];
+            var xMin = 0, xMax = 2 * Math.PI;
+            var yMin = 0, yMax = 1.2;
+            var padL = 60, padR = 30, padT = 30, padB = 50;
+            var w = viewBox[2] - padL - padR;
+            var h = viewBox[3] - padT - padB;
+
+            function mx(x) { return padL + ((x - xMin) / (xMax - xMin)) * w; }
+            function my(y) { return (viewBox[3] - padB) - ((y - yMin) / (yMax - yMin)) * h; }
+
+            var f = function(x) { return Math.abs(Math.sin(x)); };
+            var pts = [];
+            for (var i = 0; i <= 100; i++) {
+              var x = xMin + (i / 100) * (xMax - xMin);
+              var y = f(x);
+              pts.push([mx(x), my(y)]);
+            }
+
+            var pathStr = pts.map(function(p, i) {
+              return (i === 0 ? 'M' : 'L') + p[0].toFixed(2) + ',' + p[1].toFixed(2);
+            }).join(' ');
+
+            var fillPathStr = 'M' + mx(0) + ',' + my(0) + pathStr.substring(1) + 'L' + mx(2 * Math.PI) + ',' + my(0) + 'Z';
+
+            document.getElementById('curvePath04').setAttribute('d', pathStr);
+            document.getElementById('fillPath04').setAttribute('d', fillPathStr);
+          </script>
+          <div class="visual-caption">
+            $|\sin x|$ består av två identiska kullar på $[0,\pi]$ respektive $[\pi, 2\pi]$. Var och en har area 2, totalt 4.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card callout">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v5M9 13h0"/></svg>
+    <div>Substitutionsmönstret i f) återkommer ofta: när täljaren är (en konstant gånger) derivatan av nämnaren får man alltid en logaritm. Lär igen det och spara tid på tentan. För h) är vanligaste felet att glömma teckenbytet på $[\pi, 2\pi]$ — då blir svaret 0.</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <h2>Lösning — som i boken</h2>
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Användbara fakta</div>
+      Insättningsformeln: $\int_a^b f(x)\,dx = F(b) - F(a)$.<br>
+      Substitution: $\int f(g(x)) g'(x)\,dx = F(g(x)) + C$.<br>
+      Symmetri: udda $f$ på $[-a, a]$ ger $\int_{-a}^a f = 0$.
+    </div>
+    <div class="proof-body">
+      <div class="part-label">a)</div>
+      $$\int_0^2 x\,dx = \left[\frac{x^2}{2}\right]_0^2 = 2$$
+      <p><span class="answer">Svar:</span> $2$.</p>
+
+      <div class="part-label">b)</div>
+      $$\int_{-2}^0 x\,dx = \left[\frac{x^2}{2}\right]_{-2}^0 = -2$$
+      <p><span class="answer">Svar:</span> $-2$.</p>
+
+      <div class="part-label">f)</div>
+      <p>Substitution $u = x^2 + 1$, $du = 2x\,dx$:</p>
+      $$\int_0^1 \frac{x}{x^2+1}\,dx = \frac{1}{2}\int_1^2 \frac{du}{u} = \frac{1}{2}\ln 2$$
+      <p><span class="answer">Svar:</span> $\tfrac{1}{2}\ln 2$.</p>
+
+      <div class="part-label">g)</div>
+      <p>Integranden är udda och intervallet symmetriskt:</p>
+      $$\int_{-1}^1 \frac{x^3}{x^4+1}\,dx = 0$$
+      <p><span class="answer">Svar:</span> $0$.</p>
+
+      <div class="part-label">h)</div>
+      $$\int_0^{2\pi} |\sin x|\,dx = 2\int_0^\pi \sin x\,dx = 2\bigl[-\cos x\bigr]_0^\pi = 4$$
+      <p><span class="answer">Svar:</span> $4$.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

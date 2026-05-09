@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotation av sin x — Ö4.17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  .ex-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; background: rgba(245,158,11,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+  .problem { border-left: 3px solid #F59E0B; background: rgba(245,158,11,0.04); font-size: 0.95rem; color: #374151; }
+  .problem .prob-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; margin-bottom: 8px; }
+  .problem ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  .problem li { margin: 6px 0; }
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .part-label { font-weight: 600; color: #4F46E5; margin-top: 18px; margin-bottom: 6px; }
+  .answer { font-weight: 600; color: #0D9488; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ex-header">
+    <div class="badge">Skivor vs. skal</div>
+    <h1>Rotation av $y = \sin x$ på $[0, \pi]$</h1>
+    <div class="meta">
+      <span>Övning 4.17</span>
+      <span>MVE740 Matematik del D</span>
+      <span>Vecka 16</span>
+    </div>
+  </div>
+
+  <h2>Problem</h2>
+  <div class="card problem">
+    <div class="prob-label">Ö4.17</div>
+    Ett ändligt område begränsas av $x$-axeln och kurvan $y = \sin x$, $0 \le x \le \pi$. Beräkna volymen vid rotation kring
+    <ul>
+      <li><b>a)</b> $x$-axeln</li>
+      <li><b>b)</b> $y$-axeln</li>
+    </ul>
+  </div>
+
+  <h2>Intuition</h2>
+  <div class="card intuition">
+    a) Skivor ger citronform — $\sin^2 x$ integreras via dubbelvinkelformel. b) Skalmetoden ger $2\pi \int x \sin x\,dx$, som hanteras med partiell integration.
+  </div>
+
+  <h2>Steg för steg — a)</h2>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Sätt upp skivintegralen</div>
+        <div class="math-line">$$V_x = \pi \int_0^\pi \sin^2 x\,dx$$</div>
+        <div class="visual-block">
+          <div class="visual-label">Halva halvperioden av sin och dess "citron"-kropp</div>
+          <svg id="svg-w16-20" viewBox="0 0 560 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="110" x2="540" y2="110" stroke="#9CA3AF" stroke-width="1.5"/>
+            <polygon points="540,107 540,113 548,110" fill="#9CA3AF"/>
+            <path d="M80,110 Q290,-50 500,110 Q290,270 80,110 Z" fill="rgba(245,158,11,0.18)"/>
+            <line x1="80" y1="107" x2="80" y2="113" stroke="#6B7280" stroke-width="1.5"/>
+            <line x1="500" y1="107" x2="500" y2="113" stroke="#6B7280" stroke-width="1.5"/>
+            <text x="80" y="128" font-size="12" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">0</text>
+            <text x="500" y="128" font-size="12" font-family="JetBrains Mono,monospace" fill="#6B7280" text-anchor="middle">π</text>
+            <text x="290" y="65" font-size="13" font-family="Inter,sans-serif" fill="#4F46E5" text-anchor="middle">y = sin x</text>
+          </svg>
+          <script>
+            (function() {
+              var svg = document.getElementById('svg-w16-20');
+              var viewBox = svg.getAttribute('viewBox').split(' ').map(Number);
+              var vw = viewBox[2], vh = viewBox[3];
+              var xMin = -0.3, xMax = Math.PI + 0.3, yMin = -0.2, yMax = 1.2;
+              var padL = 40, padR = 20, padT = 20, padB = 110;
+
+              function mx(x) { return padL + (x - xMin) / (xMax - xMin) * (vw - padL - padR); }
+              function my(y) { return (vh - padB) - (y - yMin) / (yMax - yMin) * (vh - padT - padB); }
+
+              var f = function(x) { return Math.sin(x); };
+              var points = [];
+              for (var i = 0; i <= 100; i++) {
+                var x = 0 + (i / 100) * Math.PI;
+                var y = f(x);
+                points.push([mx(x), my(y)]);
+              }
+
+              var pathData = points.map(function(p, i) { return (i === 0 ? 'M' : 'L') + p[0] + ',' + p[1]; }).join('');
+              var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+              path.setAttribute('d', pathData);
+              path.setAttribute('stroke', '#4F46E5');
+              path.setAttribute('stroke-width', '2');
+              path.setAttribute('fill', 'none');
+              svg.appendChild(path);
+            })();
+          </script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Dubbelvinkelformeln</div>
+        <div class="step-hint">"$\sin^2 x = (1 - \cos 2x)/2$"</div>
+        <div class="math-line">$$V_x = \tfrac{\pi}{2}\int_0^\pi (1 - \cos 2x)\,dx = \tfrac{\pi}{2}\bigl[x - \tfrac{\sin 2x}{2}\bigr]_0^\pi = \tfrac{\pi}{2}\cdot \pi = \tfrac{\pi^2}{2}$$</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Steg för steg — b)</h2>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Skalmetoden</div>
+        <div class="math-line">$$V_y = 2\pi \int_0^\pi x \sin x\,dx$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Partiell integration</div>
+        <div class="step-hint">"LIATE: Algebraisk före Trigonometrisk → $u = x$"</div>
+        <div class="math-line">$u = x, du = dx; \quad dv = \sin x\,dx, v = -\cos x$</div>
+        <div class="math-line">$$\int x \sin x\,dx = -x\cos x + \int \cos x\,dx = -x\cos x + \sin x$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Sätt in gränser</div>
+        <div class="math-line">$$\int_0^\pi x \sin x\,dx = \bigl[-x\cos x + \sin x\bigr]_0^\pi = (-\pi(-1) + 0) - (0) = \pi$$</div>
+        <div class="math-line">$$V_y = 2\pi \cdot \pi = 2\pi^2$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card callout">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v5M9 13h0"/></svg>
+    <div>Sanity check: $V_y / V_x = 2\pi^2 / (\pi^2/2) = 4$. Rotation kring $y$-axeln ger större volym eftersom området ligger långt från $y$-axeln (center mass vid $x = \pi/2$).</div>
+  </div>
+
+  <hr class="section-divider">
+
+  <h2>Lösning — som i boken</h2>
+  <div class="proof-box">
+    <div class="part-label">a)</div>
+    $$V_x = \pi\int_0^\pi \sin^2 x\,dx = \tfrac{\pi^2}{2}\;\text{ve}$$
+
+    <div class="part-label">b)</div>
+    $$V_y = 2\pi \int_0^\pi x\sin x\,dx = 2\pi^2\;\text{ve}$$
+
+    <p><span class="answer">Svar:</span> a) $V_x = \tfrac{\pi^2}{2}$ ve, b) $V_y = 2\pi^2$ ve.</p>
+  </div>
+
+</div>
+</body>
+</html>

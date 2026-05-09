@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometrisk summaformel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+
+  .proof-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #EF4444; background: rgba(239,68,68,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.82rem; color: #6B7280; margin-top: 10px; line-height: 1.5; }
+
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .callout svg { flex-shrink: 0; margin-top: 2px; }
+
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .theorem-block { background: rgba(79,70,229,0.04); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 0.95rem; color: #374151; }
+  .theorem-block .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; margin-bottom: 8px; }
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .proof-body .dm { margin: 20px 0; overflow-x: auto; }
+  .qed { text-align: right; font-size: 1.1rem; color: #9CA3AF; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ════ HEADER ════ -->
+  <div class="proof-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polygon points="6,1 7.5,4.5 11,5 8.5,7.5 9,11 6,9.5 3,11 3.5,7.5 1,5 4.5,4.5"/>
+      </svg>
+      Kan komma som tentafråga (3p)
+    </div>
+    <h1>Geometrisk summaformel</h1>
+    <div class="meta">
+      <span>Avsnitt 1.2</span>
+      <span>MVE740 Matematik del D</span>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 1 — Skiftad summa ════ -->
+  <h2>Intuition 1 — Skiftad summa (teleskopsumma)</h2>
+  <div class="card intuition">
+    Multiplicera summan $S_n$ med $r$ för att få $rS_n$. När man skiftar indexet med ett steg ses att nästan alla termer får ett motsvarande par — de flesta tar ut varandra (teleskopsumma). Det som blir kvar är bara den första termen $a$ från $S_n$ och den sista termen $ar^n$ från $rS_n$.
+  </div>
+
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — två rader: S och rS, termer tar ut varandra</div>
+      <svg viewBox="0 0 560 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Row 1: S = a + ar + ar^2 + ar^3 + ... + ar^(n-1) -->
+        <g font-family="JetBrains Mono,monospace" font-size="12" fill="#4F46E5" text-anchor="middle">
+          <text x="80"  y="48">a</text>
+          <text x="140" y="48">ar</text>
+          <text x="200" y="48">ar²</text>
+          <text x="260" y="48">ar³</text>
+          <text x="320" y="48">…</text>
+          <text x="380" y="48">ar^(n-1)</text>
+        </g>
+        <text x="50" y="48" font-size="12" fill="#4F46E5" font-weight="600">S = </text>
+
+        <!-- Plus signs in first row -->
+        <g font-family="Inter,sans-serif" font-size="12" fill="#9CA3AF" text-anchor="middle">
+          <text x="110" y="50">+</text>
+          <text x="170" y="50">+</text>
+          <text x="230" y="50">+</text>
+          <text x="290" y="50">+</text>
+          <text x="350" y="50">+</text>
+        </g>
+
+        <!-- Row 2: rS = ar + ar^2 + ar^3 + ar^4 + ... + ar^n -->
+        <g font-family="JetBrains Mono,monospace" font-size="12" fill="#D97706" text-anchor="middle">
+          <text x="140" y="118">ar</text>
+          <text x="200" y="118">ar²</text>
+          <text x="260" y="118">ar³</text>
+          <text x="320" y="118">ar⁴</text>
+          <text x="380" y="118">…</text>
+          <text x="440" y="118">ar^n</text>
+        </g>
+        <text x="50" y="118" font-size="12" fill="#D97706" font-weight="600">rS = </text>
+
+        <!-- Plus signs in second row -->
+        <g font-family="Inter,sans-serif" font-size="12" fill="#9CA3AF" text-anchor="middle">
+          <text x="170" y="120">+</text>
+          <text x="230" y="120">+</text>
+          <text x="290" y="120">+</text>
+          <text x="350" y="120">+</text>
+          <text x="410" y="120">+</text>
+        </g>
+
+        <!-- Arrows showing cancellation -->
+        <defs>
+          <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#0D9488" />
+          </marker>
+        </defs>
+        <path d="M 140,65 L 140,101" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrowGreen)" stroke-dasharray="3 2" opacity="0.6"/>
+        <path d="M 200,65 L 200,101" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrowGreen)" stroke-dasharray="3 2" opacity="0.6"/>
+        <path d="M 260,65 L 260,101" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrowGreen)" stroke-dasharray="3 2" opacity="0.6"/>
+        <path d="M 320,65 L 320,101" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrowGreen)" stroke-dasharray="3 2" opacity="0.6"/>
+        <path d="M 380,65 L 380,101" stroke="#0D9488" stroke-width="1.5" marker-end="url(#arrowGreen)" stroke-dasharray="3 2" opacity="0.6"/>
+
+        <!-- Divider line -->
+        <line x1="40" y1="135" x2="480" y2="135" stroke="#9CA3AF" stroke-width="1.5"/>
+
+        <!-- Subtraction result: S - rS = a - ar^n -->
+        <g font-family="JetBrains Mono,monospace" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="600">
+          <text x="80"  y="160">a</text>
+          <text x="440" y="160">− ar^n</text>
+        </g>
+        <text x="50" y="160" font-size="12" fill="#0D9488" font-weight="600">S − rS = </text>
+
+        <!-- Explanation -->
+        <text x="280" y="190" font-size="11" font-family="Inter,sans-serif" fill="#6B7280" text-anchor="middle">
+          Alla mellantermer försvinner — bara första och sista återstår
+        </text>
+      </svg>
+      <div class="visual-caption">
+        Subtrahera rad två från rad ett: termer $ar, ar^2, ar^3, \ldots$ dyker upp i båda raderna (fast förskjutna) och tar ut varandra. Det enda som återstår är $a$ från rad ett och $-ar^n$ från rad två.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 2 — Självlikhet (geometriska rektanglar) ════ -->
+  <h2>Intuition 2 — Självlikhet (geometriska rektanglar)</h2>
+  <div class="card intuition">
+    För $0 &lt; r &lt; 1$ och $a=1$: Börja med en rektangel av storlek $1 \times 1$ (område $1$). Häll sedan en mindre rektangel av storlek $r \times 1$ ovanpå (område $r$), sedan $r^2 \times 1$ (område $r^2$), och så vidare. Varje ny rektangel är en skalad kopia av den förra — den är exakt $r$ gånger så bred. Dessa kapslar in sig själva i en gräns, och summan av alla områden konvergerar till $\frac{1}{1-r}$.
+  </div>
+
+  <div class="card">
+    <div class="visual-block">
+      <div class="visual-label">Visualisering — kapslade rektanglar som konvergerar (r = 1/2)</div>
+      <svg viewBox="0 0 560 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Axis labels -->
+        <text x="30" y="295" font-size="10" font-family="Inter,sans-serif" fill="#9CA3AF">0</text>
+        <text x="520" y="295" font-size="10" font-family="Inter,sans-serif" fill="#9CA3AF">x</text>
+        <text x="35" y="15" font-size="10" font-family="Inter,sans-serif" fill="#9CA3AF">Area</text>
+
+        <!-- Stacked horizontal rectangles: widths 1, 1/2, 1/4, 1/8, 1/16, ... (scaled to pixels) -->
+        <!-- Base width 420 px for area 1 -->
+        <!-- Heights: 30 px each -->
+
+        <!-- Rectangle 1: width=420 (area=1), r=1, color teal -->
+        <rect x="60" y="60" width="420" height="30" fill="#0D9488" fill-opacity="0.2" stroke="#0D9488" stroke-width="1.2"/>
+        <text x="25" y="80" font-size="11" font-family="JetBrains Mono,monospace" fill="#0D9488" font-weight="600">a</text>
+        <text x="270" y="80" font-size="11" font-family="Inter,sans-serif" fill="#0D9488" font-weight="600">width = 1</text>
+
+        <!-- Rectangle 2: width=210 (area=r=1/2), r=1/2, color indigo -->
+        <rect x="60" y="92" width="210" height="30" fill="#4F46E5" fill-opacity="0.2" stroke="#4F46E5" stroke-width="1.2"/>
+        <text x="25" y="112" font-size="11" font-family="JetBrains Mono,monospace" fill="#4F46E5" font-weight="600">ar</text>
+        <text x="165" y="112" font-size="11" font-family="Inter,sans-serif" fill="#4F46E5" font-weight="600">width = 1/2</text>
+
+        <!-- Rectangle 3: width=105 (area=r^2=1/4), color purple -->
+        <rect x="60" y="124" width="105" height="30" fill="#8B5CF6" fill-opacity="0.2" stroke="#8B5CF6" stroke-width="1.2"/>
+        <text x="25" y="144" font-size="11" font-family="JetBrains Mono,monospace" fill="#8B5CF6" font-weight="600">ar²</text>
+        <text x="112" y="144" font-size="11" font-family="Inter,sans-serif" fill="#8B5CF6" font-weight="600">width = 1/4</text>
+
+        <!-- Rectangle 4: width=52.5 (area=r^3=1/8), color pink -->
+        <rect x="60" y="156" width="52" height="30" fill="#EC4899" fill-opacity="0.2" stroke="#EC4899" stroke-width="1.2"/>
+        <text x="25" y="176" font-size="11" font-family="JetBrains Mono,monospace" fill="#EC4899" font-weight="600">ar³</text>
+        <text x="88" y="176" font-size="11" font-family="Inter,sans-serif" fill="#EC4899" font-weight="600">1/8</text>
+
+        <!-- Rectangle 5: width=26 (area=r^4=1/16), color amber -->
+        <rect x="60" y="188" width="26" height="30" fill="#D97706" fill-opacity="0.2" stroke="#D97706" stroke-width="1.2"/>
+        <text x="25" y="208" font-size="11" font-family="JetBrains Mono,monospace" fill="#D97706" font-weight="600">ar⁴</text>
+
+        <!-- Dashed line showing limit -->
+        <line x1="60" y1="220" x2="480" y2="220" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="490" y="225" font-size="10" font-family="Inter,sans-serif" fill="#0D9488" font-weight="600">Gräns</text>
+
+        <!-- Bracket showing total area -->
+        <line x1="50" y1="60" x2="50" y2="220" stroke="#0D9488" stroke-width="1.2"/>
+        <line x1="45" y1="60" x2="55" y2="60" stroke="#0D9488" stroke-width="1.2"/>
+        <line x1="45" y1="220" x2="55" y2="220" stroke="#0D9488" stroke-width="1.2"/>
+        <text x="30" y="142" font-size="10" font-family="Inter,sans-serif" fill="#0D9488" font-weight="600" text-anchor="middle" transform="rotate(-90 30 142)">Total = 1/(1−r) = 2</text>
+      </svg>
+      <div class="visual-caption">
+        Med $a=1$ och $r=\frac{1}{2}$: varje rektangel är hälften så bred som den föregående. Områdena är $1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots$ och näheter vid den horisontella streckade linjen, vilket motsvarar den oändliga summan $\frac{1}{1-1/2} = 2$.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INTUITION 3 — Rekursion ════ -->
+  <h2>Intuition 3 — Rekursion $S_n = a + rS_{n-1}$</h2>
+  <div class="card intuition">
+    Den geometriska summan för $n$ termer kan skrivas som den första termen $a$ plus $r$ gånger summan för $n-1$ termer: $S_n = a + rS_{n-1}$. Detta är självreferentiell struktur — varje ny nivå är samma formel skalad med $r$. Om man tillämpar detta upprepat får man den explicita formeln.
+  </div>
+
+  <!-- ════ BEVISSTEG MED VISUALISERINGAR ════ -->
+  <h2>Steg för steg</h2>
+
+  <!-- Steg 1 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Skriv ut summan</div>
+        <div class="step-hint">"Definitionen av $S_n$"</div>
+        <div class="math-line">$$S_n = a + ar + ar^2 + ar^3 + \ldots + ar^{n-1}.$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 2 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Multiplicera med $r$</div>
+        <div class="step-hint">"Skifta alla termer en position"</div>
+        <div class="math-line">$$rS_n = ar + ar^2 + ar^3 + ar^4 + \ldots + ar^n.$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 3 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Subtrahera: $S_n - rS_n$</div>
+        <div class="step-hint">"Teleskopsumma — mellantermer tar ut varandra"</div>
+        <div class="math-line">$$S_n - rS_n = a + \cancel{ar} + \cancel{ar^2} + \ldots + \cancel{ar^{n-1}} - \cancel{ar} - \cancel{ar^2} - \ldots - \cancel{ar^{n-1}} - ar^n$$</div>
+        <div class="math-line">$$S_n(1-r) = a - ar^n.$$</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steg 4 -->
+  <div class="card">
+    <div class="step-grid">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Dividera med $(1-r)$, där $r \neq 1$</div>
+        <div class="step-hint">"Klart"</div>
+        <div class="math-line">$$S_n = \frac{a - ar^n}{1-r} = \frac{a(1-r^n)}{1-r}.$$</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 0;">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="8" cy="8" r="7"/>
+      <line x1="8" y1="7" x2="8" y2="11"/>
+      <circle cx="8" cy="5" r="0.5" fill="currentColor"/>
+    </svg>
+    Varför subtraherar vi $S_n - rS_n$ istället för något annat? För geometriska följder är denna förskjutning perfekt — när man multiplicerar med $r$ och skiftar indexet försvinner nästan allt utom första och sista termen. Detta är hjärtat i beviset.
+  </div>
+
+  <!-- ════ FORMELLT BEVIS (som i boken) ════ -->
+  <hr class="section-divider">
+  <h2>Formellt bevis — som i boken</h2>
+
+  <div class="proof-box">
+    <div class="theorem-block">
+      <div class="label">Sats (Geometrisk summaformel) — Avsnitt 1.2</div>
+      Låt $\{a_k\}_{k=0}^{n-1}$ vara en geometrisk talföljd med första term $a$ och kvot $r \neq 1$, så att $a_k = ar^k$. Då gäller
+      $$S_n \;=\; \sum_{k=0}^{n-1} ar^k \;=\; a\frac{1-r^n}{1-r}.$$
+    </div>
+
+    <div class="proof-body">
+      <p><em>Bevis.</em> Vi skriver summan på två sätt, första och andra:</p>
+      <div class="dm">$$S_n = a + ar + ar^2 + ar^3 + \ldots + ar^{n-1},$$</div>
+
+      <p>och multiplicera båda sidor med $r$:</p>
+      <div class="dm">$$rS_n = ar + ar^2 + ar^3 + ar^4 + \ldots + ar^n.$$</div>
+
+      <p>Subtrahera den andra från den första:</p>
+      <div class="dm">$$S_n - rS_n = a - ar^n.$$</div>
+
+      <p>Nästan alla termer mellan första och sista försvinner (teleskopsumma). Faktorisera vänster led:</p>
+      <div class="dm">$$S_n(1-r) = a(1-r^n).$$</div>
+
+      <p>Eftersom $r \neq 1$ kan vi dividera med $(1-r)$:</p>
+      <div class="dm">$$S_n = \frac{a(1-r^n)}{1-r},$$</div>
+
+      <p>vilket skulle visas.</p>
+      <div class="qed">$\square$</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
