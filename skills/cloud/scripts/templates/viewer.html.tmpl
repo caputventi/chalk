@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="@@lang">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@@title</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ]
+  })"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #FAFAF8; color: #1E1E2E; line-height: 1.7; padding: 48px 24px 80px; }
+  .page { max-width: 720px; margin: 0 auto; }
+  .ex-header { margin-bottom: 48px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; background: rgba(79,70,229,0.08); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .meta { font-size: 0.875rem; color: #6B7280; }
+  .meta span { margin-right: 16px; }
+  h2 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 16px; margin-top: 48px; }
+  .card { background: white; border-radius: 12px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); margin-bottom: 12px; }
+  .problem { border-left: 3px solid #F59E0B; background: rgba(245,158,11,0.04); font-size: 0.95rem; color: #374151; }
+  .problem .prob-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; margin-bottom: 8px; }
+  .problem ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  .problem li { margin: 6px 0; }
+  .intuition { border-left: 3px solid #4F46E5; font-size: 0.975rem; color: #374151; }
+  .step-grid { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; }
+  .step-num { width: 28px; height: 28px; background: #4F46E5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 3px; }
+  .step-title { font-size: 0.875rem; font-weight: 600; color: #1E1E2E; margin-bottom: 2px; }
+  .step-hint { font-size: 0.78rem; color: #9CA3AF; font-style: italic; margin-bottom: 10px; }
+  .math-line { font-size: 0.9rem; color: #374151; margin-top: 6px; }
+  .visual-block { background: #F9FAFB; border-radius: 10px; padding: 20px; margin-top: 14px; }
+  .visual-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+  .visual-block svg { display: block; width: 100%; }
+  .visual-caption { font-size: 0.82rem; color: #6B7280; margin-top: 10px; line-height: 1.5; }
+  .callout { background: rgba(13,148,136,0.06); border-radius: 8px; padding: 14px 18px; font-size: 0.875rem; color: #0f766e; display: flex; gap: 10px; align-items: flex-start; }
+  .section-divider { border: none; border-top: 1px solid #E5E7EB; margin: 48px 0 0; }
+  .proof-box { background: white; border-radius: 12px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06); }
+  .theorem-block { background: rgba(79,70,229,0.04); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; font-size: 0.95rem; color: #374151; }
+  .theorem-block .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5; margin-bottom: 8px; }
+  .proof-body { font-size: 0.95rem; color: #374151; }
+  .proof-body p { margin-bottom: 16px; }
+  .part-label { font-weight: 600; color: #4F46E5; margin-top: 18px; margin-bottom: 6px; }
+  .answer { font-weight: 600; color: #0D9488; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ex-header">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="4"/></svg>
+      @@badge
+    </div>
+    <h1>@@title</h1>
+    <div class="meta">@@meta</div>
+  </div>
+
+  <h2>@@problem_label</h2>
+  @@problem_card
+
+  <h2>@@intuition_label</h2>
+  @@intuition_card
+
+  <h2>@@steps_label</h2>
+  @@steps
+
+  @@callout
+
+  <hr class="section-divider">
+
+  <h2>@@formal_label</h2>
+  @@formal
+
+</div>
+</body>
+</html>
